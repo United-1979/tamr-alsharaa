@@ -80,6 +80,14 @@ details summary{cursor:pointer;color:var(--mar);font-weight:700}
   <div class="row" style="margin-top:8px"><button class="pri" id="addb">إضافة الطلب</button><button id="pasteb">لصق من الحافظة</button></div>
  </section>
 
+ <section class="card" id="cfgc">
+  <details id="cfgd"><summary>⚙ الربط مع جدول الطلبات (Google Sheets)</summary>
+  <p class="meta">عند الربط تصل كل الطلبات هنا تلقائياً من الجدول، وتُحفظ الحالات فيه، فتراها من أي جهاز.</p>
+  <div class="row"><input id="apiu" placeholder="رابط تطبيق الويب (https://script.google.com/macros/s/…/exec)" style="flex:3;min-width:240px;border:1px solid var(--line);border-radius:10px;padding:6px 10px">
+  <input id="apik" placeholder="رمز المتابعة" style="flex:1;min-width:110px;border:1px solid var(--line);border-radius:10px;padding:6px 10px" dir="ltr">
+  <button class="pri" id="apis">حفظ وربط</button></div></details>
+  <div class="row" id="synr" hidden style="justify-content:space-between"><span class="meta" id="syns"></span><button id="sync">🔄 تحديث الطلبات</button></div>
+ </section>
  <div class="stats" id="stats"></div>
 
  <div class="tools">
@@ -150,6 +158,20 @@ const KEY='shar3-orders';
 let O=[];try{O=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){O=[]}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(O))}catch(e){toast('تعذّر الحفظ على هذا الجهاز')}};
 let FIL='all';
+let API=localStorage.getItem('shar3-api')||'',AKEY=localStorage.getItem('shar3-key')||'';
+const k4=s=>ST.find(x=>x.t===s)?.k||'new';
+function post(o){if(!API)return;fetch(API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...o,key:AKEY})}).catch(()=>toast('تعذّر الحفظ في الجدول'))}
+async function sync(quiet){if(!API)return;$('syns').textContent='جارٍ التحديث…';
+ try{const j=await(await fetch(API+'?action=list&key='+encodeURIComponent(AKEY))).json();if(!j.ok)throw j.error;
+  const old=Object.fromEntries(O.map(o=>[o.n,o]));
+  O=j.orders.filter(x=>x.n).map(x=>{const p=old[x.n]||{},s=k4(x.s);
+   const r=String(x.items||'').split('\n').filter(Boolean).map(l=>{const[a,b='']=l.split(' × '),[q='',t='0']=b.split(' = ');return[a,q,(+t)/(parseFloat(q)||1),+t]});
+   const h=Array.isArray(p.h)?p.h:[['new',S(x.d)]];if(h[h.length-1][0]!==s)h.push([s,now()]);
+   return{n:S(x.n),d:S(x.d),r,b:S(x.box).split('\n').filter(Boolean),t:+x.t||0,nm:S(x.nm),ph:S(x.ph),ad:S(x.ad),dl:S(x.dl),pay:S(x.pay),dt:S(x.dt),gf:S(x.gf),nt:S(x.nt),s,paid:!!x.paid,memo:S(x.memo),pdf:S(x.pdf),inv:'',h,added:p.added||Date.parse(String(x.d).split('/').reverse().join('-'))||0,tk:p.tk}}).reverse();
+  O.forEach((o,i)=>{if(!o.added)o.added=O.length-i});save();render();$('syns').textContent='✓ مربوط بالجدول · آخر تحديث '+now()+' · '+O.length+' طلب';if(!quiet)toast('تم تحديث الطلبات')}
+ catch(e){$('syns').textContent='تعذّر الاتصال بالجدول. تأكد من الرابط والرمز.'}}
+function apiUI(){$('apiu').value=API;$('apik').value=AKEY;$('synr').hidden=!API;$('cfgd').open=!API;if(API){$('add').hidden=true}}
+
 
 /* status flow depends on delivery type */
 const flow=o=>['new','conf','prep',o.dl==='توصيل'?'out':'ready','done'];
@@ -167,15 +189,18 @@ async function addFrom(text){
  save();render();$('paste').value='';
  toast(a?`أُضيف ${a} طلب${d?` (و${d} موجود مسبقاً)`:''}`:(d?'هذا الطلب موجود مسبقاً':'تعذّرت قراءة الرابط'));
 }
+$('apis').onclick=()=>{API=$('apiu').value.trim();AKEY=$('apik').value.trim();if(API&&!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(API)){toast('الرابط يجب أن يبدأ بـ https://script.google.com/macros/s/ وينتهي بـ /exec');return}
+ localStorage.setItem('shar3-api',API);localStorage.setItem('shar3-key',AKEY);apiUI();if(API)sync()};
+$('sync').onclick=()=>sync();
 $('addb').onclick=()=>addFrom($('paste').value);
 $('pasteb').onclick=async()=>{try{const t=await navigator.clipboard.readText();$('paste').value=t;addFrom(t)}catch(e){toast('اسمح بالوصول للحافظة أو الصق يدوياً (Ctrl+V)')}};
 
-async function setS(n,k){const o=O.find(o=>o.n===n);if(!o||o.s===k)return;o.s=k;o.h.push([k,now()]);await mkTk(o);save();render();toast('الحالة: '+SK[k].t+' · أرسلها للعميل من زر واتساب')}
+async function setS(n,k){const o=O.find(o=>o.n===n);if(!o||o.s===k)return;o.s=k;o.h.push([k,now()]);post({action:'set',n,s:SK[k].t});await mkTk(o);save();render();toast('الحالة: '+SK[k].t+' · أرسلها للعميل من زر واتساب')}
 function waNum(ph){let p=S(ph).replace(/\D/g,'');if(p.startsWith('00'))p=p.slice(2);if(p.length===8)p='968'+p;return p}
 const tkData=o=>({n:o.n,s:o.s,nm:o.nm.split(' ')[0],l:o.dl==='توصيل'?0:1,h:o.h.map(h=>[h[0],h[1].replace(/\/\d{4},/,'')]),t:o.t});
 async function mkTk(o){try{o.tk=await zEnc(tkData(o))}catch(e){o.tk=b64e(tkData(o))}}
-function trackUrl(o){return SITE+'orders.html#t='+(o.tk||b64e(tkData(o)))}
-function custMsg(o){const s=SK[o.s];return[`*تمور الشرع* 🌴`,`مرحباً ${o.nm}،`,`طلبكم رقم *${o.n}*`,`الحالة: *${s.i} ${s.t}*`,s.m,'',`تابع حالة طلبكم: ${trackUrl(o)}`,`الفاتورة: ${SITE}#inv=${o.inv}`,'','للاستفسار: +968 7999 8616'].join('\n')}
+function trackUrl(o){return API?SITE+'orders.html#n='+encodeURIComponent(o.n)+'&p='+S(o.ph).slice(-4)+'&a='+encodeURIComponent(API.split('/s/')[1].split('/')[0]):SITE+'orders.html#t='+(o.tk||b64e(tkData(o)))}
+function custMsg(o){const s=SK[o.s];return[`*تمور الشرع* 🌴`,`مرحباً ${o.nm}،`,`طلبكم رقم *${o.n}*`,`الحالة: *${s.i} ${s.t}*`,s.m,'',`تابع حالة طلبكم: ${trackUrl(o)}`,o.inv?`الفاتورة: ${SITE}#inv=${o.inv}`:null,'','للاستفسار: +968 7999 8616'].filter(x=>x!=null).join('\n')}
 function waLink(o){const desk=!matchMedia('(pointer:coarse)').matches&&!/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);return(desk?'https://web.whatsapp.com/send':'https://api.whatsapp.com/send')+'?phone='+waNum(o.ph)+'&text='+encodeURIComponent(custMsg(o))}
 
 function render(){
@@ -202,7 +227,7 @@ function render(){
   </details>
   <div class="row act" style="margin-top:8px">
    <a class="btn wa" href="${waLink(o)}">💬 إرسال الحالة للعميل</a>
-   <a class="btn" href="${SITE}#inv=${o.inv}">📄 الفاتورة</a>
+   ${o.pdf?`<a class="btn" href="${esc(o.pdf)}" target="_blank" rel="noopener">📄 الفاتورة PDF</a>`:o.inv?`<a class="btn" href="${SITE}#inv=${o.inv}">📄 الفاتورة</a>`:''}
    <button data-a="paid">${o.paid?'↺ إلغاء الدفع':'💰 تم الدفع'}</button>
    ${o.s!=='cancel'?'<button data-a="cancel">✖ إلغاء الطلب</button>':'<button data-a="restore">↺ استرجاع</button>'}
    <button data-a="copy">🔗 نسخ رابط التتبع</button>
@@ -214,13 +239,13 @@ function render(){
 $('list').addEventListener('click',e=>{const el=e.target.closest('button');if(!el)return;const art=el.closest('.o'),n=art.dataset.n,o=O.find(o=>o.n===n);if(!o)return;
  if(el.dataset.s)return setS(n,el.dataset.s);
  const a=el.dataset.a;
- if(a==='paid'){o.paid=!o.paid;save();render()}
+ if(a==='paid'){o.paid=!o.paid;post({action:'set',n,paid:o.paid});save();render()}
  else if(a==='cancel')setS(n,'cancel');
  else if(a==='restore')setS(n,'new');
  else if(a==='copy'){navigator.clipboard?.writeText(trackUrl(o)).then(()=>toast('نُسخ رابط التتبع'),()=>prompt('رابط التتبع',trackUrl(o)))}
  else if(a==='del'){if(el.dataset.arm){O=O.filter(x=>x.n!==n);save();render();toast('حُذف الطلب')}else{el.dataset.arm=1;el.textContent='اضغط مرة أخرى للتأكيد';setTimeout(()=>{if(el.isConnected){delete el.dataset.arm;el.textContent='🗑 حذف'}},3000)}}
 });
-$('list').addEventListener('change',e=>{if(e.target.dataset.a==='memo'){const o=O.find(o=>o.n===e.target.closest('.o').dataset.n);if(o){o.memo=e.target.value;save();toast('حُفظت الملاحظة')}}});
+$('list').addEventListener('change',e=>{if(e.target.dataset.a==='memo'){const o=O.find(o=>o.n===e.target.closest('.o').dataset.n);if(o){o.memo=e.target.value;post({action:'set',n:o.n,memo:o.memo});save();toast('حُفظت الملاحظة')}}});
 $('q').oninput=render;$('srt').onchange=render;
 function dl(name,data,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;document.body.append(a);a.click();a.remove()}
 $('bk').onclick=()=>dl('طلبات-الشرع-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(O,null,1),'application/json');
@@ -243,7 +268,9 @@ function showTrack(d){
   <a class="btn wa" href="https://api.whatsapp.com/send?phone=${SHOP_WA}&text=${encodeURIComponent('استفسار عن طلبي رقم '+S(d.n))}">💬 تواصل مع خدمة العملاء</a></div>`;
  $('trk').hidden=false;
 }
-if(location.hash.startsWith('#t=')){zDec(location.hash.slice(3)).then(d=>{if('l' in d)d.dl=d.l?'استلام':'توصيل';showTrack(d)}).catch(()=>render())}else render();
+if(location.hash.startsWith('#n=')){const q=new URLSearchParams(location.hash.slice(1)),id=q.get('a')||'';
+ if(/^[\w-]+$/.test(id))fetch('https://script.google.com/macros/s/'+id+'/exec?action=track&n='+encodeURIComponent(q.get('n')||'')+'&ph='+encodeURIComponent(q.get('p')||'')).then(r=>r.json()).then(d=>{if(!d.ok)throw 0;showTrack({n:d.n,nm:d.nm,s:k4(d.s),dl:d.dl,t:d.t,h:[]})}).catch(()=>{showTrack({n:q.get('n')||'',nm:'',s:'new',h:[]});$('trk').querySelector('.card').insertAdjacentHTML('afterbegin','<p class="unpaid">تعذّر جلب الحالة الآن، حاول لاحقاً.</p>')})}
+else if(location.hash.startsWith('#t=')){zDec(location.hash.slice(3)).then(d=>{if('l' in d)d.dl=d.l?'استلام':'توصيل';showTrack(d)}).catch(()=>render())}else{render();apiUI();if(API){sync(true);setInterval(()=>sync(true),60000)}}
 </script>
 </body>
 </html>
