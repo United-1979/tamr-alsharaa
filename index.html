@@ -37,7 +37,7 @@ form input,form textarea{width:100%;font:16px var(--fb);padding:var(--s2) var(--
 .sum .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3);justify-content:space-between}
 .tot b{font-family:var(--fh),serif;font-size:var(--t2)}.tot div{color:#ecd3a8;font-size:var(--t0)}
 .wa{display:inline-flex;align-items:center;gap:var(--s2);background:var(--wa);color:#fff;text-decoration:none;font-weight:800;font-size:var(--t1);padding:var(--s3) var(--s5);border-radius:999px;min-height:55px}
-.wa[aria-disabled=true]{opacity:.5;pointer-events:none}
+.wa[aria-disabled=true]{opacity:.55}#tst{position:fixed;inset-inline:var(--s3);bottom:96px;z-index:25;margin:0 auto;max-width:460px;background:#2b1a1d;color:#fff;border:1px solid var(--gold);border-radius:var(--s3);padding:var(--s3) var(--s4);font-weight:700;text-align:center;box-shadow:0 8px 24px #0006}#tst[hidden]{display:none}
 .note{color:var(--mut);font-size:var(--t0);margin:var(--s3) 0 0}
 footer{text-align:center;color:var(--mut);font-size:var(--t0);padding:var(--s4) var(--s3) var(--s5)}
 #ed{position:fixed;inset:0 0 auto;z-index:20;background:#2b1a1d;color:#fff;padding:var(--s2) var(--s3);display:none;flex-wrap:wrap;gap:var(--s2) var(--s3);align-items:center;font:14px/1.4 system-ui,sans-serif;box-shadow:0 4px 16px #0006}
@@ -101,7 +101,7 @@ footer{text-align:center;color:var(--mut);font-size:var(--t0);padding:var(--s4) 
 <p class="note" data-k="note">الأسعار بالريال العُماني وتشمل التعبئة · Prices in OMR. يتم تأكيد الطلب والتوصيل عبر واتساب.</p></div>
 <div class="sum"><div class="wrap"><div class="tot"><div id="cnt">لم تختر أي صنف بعد</div><b id="tot">0.000 ر.ع</b></div>
 <a class="wa" id="wa" href="https://wa.me/96879998616" aria-disabled="true">إرسال الطلب عبر واتساب</a></div></div>
-<div id="thx" role="dialog" aria-modal="true" aria-labelledby="thx-t" hidden><div class="tc"><img src="logo.png" alt="" width="110"><h2 id="thx-t" data-k="tx1">شكراً لكم، سيتم تجهيز طلبكم</h2>
+<p id="tst" role="status" hidden></p><div id="thx" role="dialog" aria-modal="true" aria-labelledby="thx-t" hidden><div class="tc"><img src="logo.png" alt="" width="110"><h2 id="thx-t" data-k="tx1">شكراً لكم، سيتم تجهيز طلبكم</h2>
 <p data-k="tx2">سيتواصل معكم فريق خدمة العملاء لتأكيد استلام الطلب وموعد التسليم، وسنرسل لكم الفاتورة وتفاصيل التحويل عبر واتساب.</p><p class="small">رقم طلبكم: <b id="thx-n" dir="ltr"></b></p>
 <p class="en" data-k="tx3">Thank you! Your order will be prepared. Our customer service team will contact you to confirm receipt and the delivery time.</p>
 <p class="small">تأكدوا من الضغط على «إرسال» داخل واتساب. لم يفتح واتساب؟ <a id="thx-a" href="https://wa.me/96879998616">اضغط هنا</a> أو انسخ الطلب وأرسله إلى <span dir="ltr">+968 7999 8616</span></p><button type="button" id="thx-c" class="sec">نسخ الطلب</button> <button type="button" id="thx-x">تم</button></div></div>
@@ -208,7 +208,7 @@ $('cp').onclick=async()=>{const t=JSON.stringify(st);try{await navigator.clipboa
 document.addEventListener('click',e=>{const a=e.target.closest('button[data-add]');if(a){const k=a.dataset.add,n=$(k+'-na').value.trim();if(!n){$(k+'-na').focus();return}
  st.add??={};(st.add[k]??=[]).push(['x'+Date.now().toString(36),n,$(k+'-nc').value.trim(),$(k+'-ne').value.trim()]);save();renderBoxes(st.add);upd();return}
  const d=e.target.closest('button[data-del]');if(d){const k=d.dataset.bk;st.add[k]=(st.add[k]||[]).filter(x=>x[0]!==d.dataset.del);save();renderBoxes(st.add);upd()}});
-$('wa').addEventListener('click',()=>{if($('wa').getAttribute('aria-disabled')==='true')return;$('thx-a').href=$('wa').href;$('thx-n').textContent=ON;setTimeout(()=>{$('thx').hidden=false;$('thx-x').focus()},400)});
+$('wa').addEventListener('click',e=>{if($('wa').getAttribute('aria-disabled')==='true'){e.preventDefault();const t=$('tst');t.textContent=$('cnt').textContent.includes('أكمل')?'أكمل محتوى البوكس (20 قطعة) أو أفرغه، ثم أرسل الطلب.':'اختر صنفاً واحداً على الأقل بالضغط على + ثم أرسل الطلب.';t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,3500);return}$('thx-a').href=$('wa').href;$('thx-n').textContent=ON;setTimeout(()=>{$('thx').hidden=false;$('thx-x').focus()},400)});
 $('thx-x').onclick=()=>{$('thx').hidden=true};$('thx-c').onclick=async()=>{const t=decodeURIComponent($('wa').href.split('text=')[1]||'');try{await navigator.clipboard.writeText(t);$('thx-c').textContent='تم النسخ ✓'}catch{$('thx-c').textContent='تعذّر النسخ'}};document.addEventListener('keydown',e=>{if(e.key==='Escape')$('thx').hidden=true});
 apply();
 }</script>
