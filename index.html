@@ -62,7 +62,7 @@ footer{text-align:center;color:var(--mut);font-size:var(--t0);padding:var(--s4) 
 .addv button,.del{font:700 14px var(--fb);padding:var(--s2) var(--s3);border-radius:var(--s2);border:1px solid var(--gold);background:var(--gold);color:#2b1a1d;cursor:pointer}
 .del{display:none;margin-top:var(--s1);background:transparent;color:#b3261e;border-color:#b3261e;padding:2px 8px;font-size:12px}.editing .del{display:inline-block}
 .lk{margin:var(--s2) 0 var(--s3);font-size:var(--t0);color:var(--mut)}.bx.locked .vl{opacity:.45;filter:grayscale(.6)}.bx.locked .lk{color:#b3261e;font-weight:700}
-.df{display:flex;align-items:center;gap:var(--s2);font-size:var(--t0);font-weight:700;margin:0 0 var(--s3);cursor:pointer}.one{font-weight:600;color:var(--mut);margin-bottom:var(--s2)}.df input{width:18px;height:18px;accent-color:var(--gold)}
+.df{display:flex;align-items:center;gap:var(--s2);font-size:var(--t0);font-weight:700;margin:0 0 var(--s3);cursor:pointer}.one{font-weight:700;margin-bottom:var(--s2)}.nv{font:700 15px var(--fb);padding:6px 10px;border-radius:var(--s2);border:1px solid var(--gold);background:var(--bg);color:var(--ink)}.df input{width:18px;height:18px;accent-color:var(--gold)}
 .pn{margin-top:var(--s3)}.pn+.pn{border-top:2px dashed var(--line);padding-top:var(--s3)}.pn h4{margin:0 0 var(--s2);font:700 var(--t1) var(--fh),serif;color:light-dark(var(--mar),#ecd3a8)}
 .cpy{font:600 13px var(--fb);padding:var(--s1) var(--s3);border-radius:var(--s2);border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .bx.locked .pn .vl{opacity:.45;filter:grayscale(.6)}
@@ -101,8 +101,8 @@ footer{text-align:center;color:var(--mut);font-size:var(--t0);padding:var(--s4) 
 <p data-k="w3">اختاروا ما يعجبكم من القائمة، أو راسلونا على واتساب لنصمّم طلبكم الخاص.</p>
 <p class="en" data-k="w4">Welcome to Al Sharaa Premium Dates. Since 1972 we have been selecting the finest dates for you. We are happy to customise packaging, quantities and presentation for weddings, Eid, corporate gifts or home hospitality.</p></div></section>
 <main class="wrap" id="list"></main>
-<section class="wrap" id="custom"><h2><span data-k="cb1">صمّم بوكسك الخاص</span><small data-k="cb2">Build your own box · 20 pieces, up to 5 varieties, max 5 per variety</small></h2>
-<p class="note" data-k="cb3">اختر البوكس (كلاسيك أو فاخر) من القائمة أعلاه أولاً، ثم حدّد محتواه هنا: 20 قطعة في 5 صفوف، حتى 5 أنواع، وبحدّ أقصى 5 حبات من كل نوع.</p><div id="boxes"></div></section>
+<section class="wrap" id="custom"><h2><span data-k="cb1">صمّم بوكسك الخاص</span><small data-k="cb2">Build your own box · 20 pieces, 1 to 5 varieties</small></h2>
+<p class="note" data-k="cb3">اختر البوكس (كلاسيك أو فاخر) من القائمة أعلاه أولاً، ثم حدّد محتواه هنا: 20 قطعة، واختر عدد الأنواع من نوع واحد إلى 5 أنواع، ووزّع القطع بينها كما تحب.</p><div id="boxes"></div></section>
 <div class="wrap"><h2><span data-k="od">بيانات الطلب</span><small>Order details</small></h2>
 <form id="f"><div><label for="nm">الاسم · Name</label><input id="nm" autocomplete="name"></div>
 <div><label for="ph">رقم الهاتف · Phone</label><input id="ph" type="tel" autocomplete="tel" inputmode="tel"></div>
@@ -157,9 +157,9 @@ function renderBoxes(add){const sig=JSON.stringify(add||{});if(sig===addSig&&$('
 <div id="${b.k}-ps"></div>
 <div class="addv"><b>إضافة نوع جديد لهذا البوكس:</b><input id="${b.k}-na" placeholder="الحشوة، مثال: محشو بالتين" aria-label="اسم النوع"><input id="${b.k}-nc" placeholder="التغطيس والتزيين (اختياري)" aria-label="الوصف"><input id="${b.k}-ne" dir="ltr" placeholder="English name (optional)" aria-label="English name"><button type="button" data-add="${b.k}">+ أضف النوع</button></div></div>`).join('');
  window.__keep=keep;Object.entries(keep).forEach(([id,v])=>{const i=$(id);if(i){if(i.type==='checkbox')i.checked=v;else i.value=v}});if(R.classList.contains('editing'))edit(true)}
-function panel(b,i,lab){const P=b.k+'p'+i;return`<div class="pn" id="${P}" data-b="${b.k}">${lab?`<h4>${lab}</h4>`:''}<label class="df one"><input type="checkbox" id="${P}-one"> نوع واحد فقط: 20 حبة من نفس النوع · Single variety</label><div class="vl">${b.v.map(([id,a,c,e])=>`<div class="v" id="r-${P}-${id}"><div class="t"><b>${esc(a)}</b>${c?`<b style="font-weight:400;font-size:var(--t0)">${esc(c)}</b>`:''}<span>${esc(e)}</span>${id[0]==='x'&&i===0?`<button type="button" class="del" data-del="${id}" data-bk="${b.k}">حذف النوع</button>`:''}</div><div class="q"><button type="button" data-p="-1" data-v="${P}-${id}" aria-label="إنقاص">−</button><input id="${P}-${id}" data-vid="${id}" type="number" min="0" max="5" step="1" value="0" inputmode="numeric" aria-label="عدد القطع ${esc(a)} ${esc(c)}"><button type="button" data-p="1" data-v="${P}-${id}" aria-label="زيادة">+</button></div></div>`).join('')}</div><div class="bs"><span class="meter" id="${P}-m"></span>${i>0?`<button type="button" class="cpy" data-cpy="${P}">نسخ تشكيلة البوكس السابق</button>`:''}</div></div>`}
-function renderPanels(b,labs){const box=$(b.k+'-ps'),keep={...(window.__keep||{})};box.querySelectorAll('input').forEach(x=>keep[x.id]=x.type==='checkbox'?x.checked:x.value);window.__keep=keep;
- box.innerHTML=labs.map((l,i)=>panel(b,i,l)).join('');box.querySelectorAll('input').forEach(x=>{if(keep[x.id]!=null){if(x.type==='checkbox')x.checked=!!keep[x.id];else x.value=keep[x.id]}});b.pc=labs.length}
+function panel(b,i,lab){const P=b.k+'p'+i;return`<div class="pn" id="${P}" data-b="${b.k}">${lab?`<h4>${lab}</h4>`:''}<label class="df one">عدد الأنواع في البوكس · Varieties: <select id="${P}-nv" class="nv"><option value="1">نوع واحد</option><option value="2">نوعان</option><option value="3">3 أنواع</option><option value="4">4 أنواع</option><option value="5" selected>5 أنواع</option></select></label><div class="vl">${b.v.map(([id,a,c,e])=>`<div class="v" id="r-${P}-${id}"><div class="t"><b>${esc(a)}</b>${c?`<b style="font-weight:400;font-size:var(--t0)">${esc(c)}</b>`:''}<span>${esc(e)}</span>${id[0]==='x'&&i===0?`<button type="button" class="del" data-del="${id}" data-bk="${b.k}">حذف النوع</button>`:''}</div><div class="q"><button type="button" data-p="-1" data-v="${P}-${id}" aria-label="إنقاص">−</button><input id="${P}-${id}" data-vid="${id}" type="number" min="0" max="20" step="1" value="0" inputmode="numeric" aria-label="عدد القطع ${esc(a)} ${esc(c)}"><button type="button" data-p="1" data-v="${P}-${id}" aria-label="زيادة">+</button></div></div>`).join('')}</div><div class="bs"><span class="meter" id="${P}-m"></span>${i>0?`<button type="button" class="cpy" data-cpy="${P}">نسخ تشكيلة البوكس السابق</button>`:''}</div></div>`}
+function renderPanels(b,labs){const box=$(b.k+'-ps'),keep={...(window.__keep||{})};box.querySelectorAll('input,select').forEach(x=>keep[x.id]=x.type==='checkbox'?x.checked:x.value);window.__keep=keep;
+ box.innerHTML=labs.map((l,i)=>panel(b,i,l)).join('');box.querySelectorAll('input,select').forEach(x=>{if(keep[x.id]!=null){if(x.type==='checkbox')x.checked=!!keep[x.id];else x.value=keep[x.id]}});b.pc=labs.length}
 const R=document.documentElement;renderBoxes();
 const pv=id=>Math.max(0,parseInt($(id)?.value)||0),MAXPN=20;
 function boxCalc(){let lines=[],warn=false;
@@ -169,13 +169,13 @@ function boxCalc(){let lines=[],warn=false;
   const sig=labs.join('|');if(b.ps!==sig){renderPanels(b,labs);b.ps=sig}
   box.classList.toggle('locked',!bn);$(b.k+'-dfl').style.display=bn>1?'':'none';
   box.querySelectorAll('.pn input,.pn button').forEach(x=>x.disabled=!bn);
-  if(!bn){box.querySelectorAll('.pn .vl input').forEach(x=>x.value=0);box.querySelectorAll('.pn .one input').forEach(x=>x.checked=false);lk.textContent='🔒 اختر «بوكس كلاسيك» أو «بوكس فاخر» من القائمة أعلاه أولاً، ثم اختر أنواع التمور هنا.'}
+  if(!bn){box.querySelectorAll('.pn .vl input').forEach(x=>x.value=0);lk.textContent='🔒 اختر «بوكس كلاسيك» أو «بوكس فاخر» من القائمة أعلاه أولاً، ثم اختر أنواع التمور هنا.'}
   else lk.textContent=`✓ البوكسات المختارة: ${[cl&&cl+' كلاسيك',lx&&lx+' فاخر'].filter(Boolean).join(' + ')}. `+(diff?'اختر تشكيلة كل بوكس على حدة.':bn>1?'التشكيلة نفسها لكل البوكسات، أو فعّل «تشكيلة مختلفة لكل بوكس».':'اختر محتوى البوكس، أو اتركه فارغاً لنختار لك تشكيلة متنوعة.');
   let all0=true;
   box.querySelectorAll('.pn').forEach((pn,i)=>{const ins=[...pn.querySelectorAll('.vl input')],used=ins.filter(x=>pv(x.id)>0),n=used.reduce((a,x)=>a+pv(x.id),0);
    ins.forEach(x=>$('r-'+x.id).classList.toggle('on',pv(x.id)>0));
-   const one=$(pn.id+'-one')?.checked,MP=one?PCS:MAXP,MV=one?1:MAXV,over=used.some(x=>pv(x.id)>MP),ok=n===PCS&&used.length<=MV&&!over,m=$(pn.id+'-m');
-   m.textContent=bn?`${n} / ${PCS} قطعة · ${used.length} / ${MV} ${one?'نوع':'أنواع'}`+(over?' · الحد 5 حبات للنوع':n>PCS?' · زِد عن 20':used.length>MV?(one?' · نوع واحد فقط':' · الحد 5 أنواع'):n&&n<PCS?` · باقي ${PCS-n}`:''):'';
+   const MV=+($(pn.id+'-nv')?.value||MAXV),one=MV===1,over=false,ok=n===PCS&&used.length===MV,m=$(pn.id+'-m');
+   m.textContent=bn?`${n} / ${PCS} قطعة · ${used.length} / ${MV} ${one?'نوع':'أنواع'}`+(n>PCS?' · زِد عن 20':used.length>MV?` · اخترت أكثر من ${MV}`:n&&n<PCS?` · باقي ${PCS-n}`:n===PCS&&used.length<MV?` · اختر ${MV-used.length} نوع آخر`:''):'';
    m.className='meter '+(ok?'ok':n?'bad':'');pn.classList.toggle('on',ok);
    if(!bn)return;const head=diff?`▫ ${labs[i]} – ${b.t}`:`▫ محتوى ${b.t}${bn>1?` (لكل بوكس من ${bn})`:''}`;
    if(n){all0=false;if(ok)lines.push(head+':\n'+used.map(x=>{const v=b.v.find(v=>v[0]===x.dataset.vid);return`   - ${pv(x.id)} قطعة: ${v[1]}${v[2]?' – '+v[2]:''}`}).join('\n'));else warn=true}
@@ -184,9 +184,9 @@ function boxCalc(){let lines=[],warn=false;
  return{tot:0,lines,c:0,warn}}
 document.addEventListener('click',e=>{const c=e.target.closest('button[data-cpy]');if(c&&!c.disabled){const pn=$(c.dataset.cpy),prev=pn.previousElementSibling;pn.querySelectorAll('.vl input').forEach(x=>{const y=prev.querySelector(`[data-vid="${x.dataset.vid}"]`);x.value=y?y.value:0});upd();return}
  const b=e.target.closest('button[data-v]');if(!b||b.disabled)return;const el=$(b.dataset.v),pn=el.closest('.pn'),ins=[...pn.querySelectorAll('.vl input')],n=ins.reduce((a,x)=>a+pv(x.id),0),d=+b.dataset.p;
- if($(pn.id+'-one')?.checked){if(d>0){ins.forEach(x=>x.value=0);el.value=PCS}else el.value=0;upd();return}
- if(d>0&&(n>=PCS||pv(el.id)>=MAXP))return;if(d>0&&!pv(el.id)&&ins.filter(x=>pv(x.id)>0).length>=MAXV)return;el.value=Math.max(0,pv(el.id)+d);upd()});
-document.addEventListener('change',e=>{if(e.target.matches?.('.one input')){e.target.closest('.pn').querySelectorAll('.vl input').forEach(x=>x.value=0);upd()}},true);
+ const NV=+($(pn.id+'-nv')?.value||MAXV);if(NV===1){if(d>0){ins.forEach(x=>x.value=0);el.value=PCS}else el.value=0;upd();return}
+ if(d>0&&n>=PCS)return;if(d>0&&!pv(el.id)&&ins.filter(x=>pv(x.id)>0).length>=NV)return;el.value=Math.max(0,pv(el.id)+d);upd()});
+document.addEventListener('change',e=>{if(e.target.matches?.('select.nv')){const pn=e.target.closest('.pn'),ins=[...pn.querySelectorAll('.vl input')];if(ins.filter(x=>pv(x.id)>0).length>+e.target.value||+e.target.value===1)ins.forEach(x=>x.value=0);upd()}},true);
 const _d=new Date(),ON='SH-'+String(_d.getFullYear()).slice(2)+String(_d.getMonth()+1).padStart(2,'0')+String(_d.getDate()).padStart(2,'0')+'-'+String(_d.getHours()).padStart(2,'0')+String(_d.getMinutes()).padStart(2,'0');
 /* بيانات التحويل البنكي — عدّلها هنا وتظهر في الفاتورة ورسالة واتساب */
 const BANK={bank:'',name:'الشرع – تمور فاخرة',acc:'',iban:''};
