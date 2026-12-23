@@ -279,7 +279,7 @@ $('thx-i').onclick=()=>{$('thx').hidden=true;showInv()};$('iv-x').onclick=()=>{$
 let IMG=null;
 function mkImg(){if(!window.htmlToImage)return Promise.reject();const box=document.createElement('div');box.dir='rtl';box.style.cssText='position:fixed;top:0;left:-10000px;width:720px;z-index:-1';const node=document.querySelector('.iv').cloneNode(true);node.querySelectorAll('.ia,#iv-rv,#iv-thx').forEach(x=>x.remove());node.classList.add('cap');node.style.cssText='margin:0;max-width:none;width:720px;border-radius:0';box.append(node);document.body.append(box);
  IMG=htmlToImage.toCanvas(node,{pixelRatio:2,backgroundColor:'#ffffff'}).then(cv=>new Promise(res=>cv.toBlob(png=>{let pdf=null;
-  try{const J=window.jspdf.jsPDF,w=595,h=Math.round(cv.height*w/cv.width),d=new J({unit:'pt',format:[w,h],compress:true});d.addImage(cv.toDataURL('image/jpeg',.9),'JPEG',0,0,w,h);d.setProperties({title:'Invoice '+$('iv-n').textContent});pdf=d.output('blob')}catch(e){}
+  try{const J=window.jspdf.jsPDF,w=595,h=Math.round(cv.height*w/cv.width),d=new J({unit:'pt',format:[w,h],compress:true});d.addImage(cv.toDataURL('image/jpeg',.9),'JPEG',0,0,w,h);d.setProperties({title:'Invoice '+$('iv-n').textContent,subject:'SHAR3:'+(String(INV.url||'').split('#inv=')[1]||''),author:'Al Sharaa Premium Dates'});pdf=d.output('blob')}catch(e){}
   res({png,pdf})},'image/png'))).finally(()=>box.remove());IMG.catch(()=>{});return IMG}
 const imgName=(x='png')=>'Invoice-AlSharaa-'+$('iv-n').textContent+'.'+x;
 function saveBlob(b,x='png'){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=imgName(x);document.body.append(a);a.click();a.remove()}

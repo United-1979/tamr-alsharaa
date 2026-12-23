@@ -75,7 +75,8 @@ details summary{cursor:pointer;color:var(--mar);font-weight:700}
 <main id="adm">
  <section class="card" id="add">
   <h3>إضافة طلب</h3>
-  <p class="meta" style="margin:4px 0 8px">الصق هنا رسالة الطلب كاملة كما وصلتك على واتساب، أو رابط الفاتورة فقط، ثم اضغط «إضافة». يمكنك لصق عدة رسائل مرة واحدة.</p>
+  <p class="meta" style="margin:4px 0 8px">الطريقة الأدق: احفظ ملف الفاتورة PDF من واتساب ثم اسحبه إلى المربع أو اضغط «اختيار ملف الفاتورة». ويمكنك بدلاً من ذلك لصق نص رسالة الطلب كما وصلتك.</p>
+  <label id="drop" style="display:block;border:2px dashed var(--gold);border-radius:12px;padding:14px;text-align:center;cursor:pointer;margin-bottom:8px;background:#fffaf0">📎 اسحب ملف الفاتورة PDF هنا أو اضغط لاختياره (يمكن عدة ملفات)<input type="file" id="pdfin" accept="application/pdf,.pdf" multiple hidden></label>
   <textarea id="paste" placeholder="الصق رسالة الطلب أو رابط الفاتورة هنا…"></textarea>
   <div class="row" style="margin-top:8px"><button class="pri" id="addb">إضافة الطلب</button><button id="pasteb">لصق من الحافظة</button></div>
  </section>
@@ -180,9 +181,15 @@ function clean(d){const r=Array.isArray(d.i)?d.i.map(([id,q,p])=>{const it=ALL.f
  if('l' in d)d.dl=d.l?'استلام من المحل':'توصيل';if('p' in d)d.pay=d.p?'نقداً عند الاستلام':'تحويل بنكي';
  return{n:S(d.n),d:S(d.d),r,b:(Array.isArray(d.b)?d.b:[]).map(S),t:+d.t||0,nm:S(d.nm),ph:S(d.ph),ad:S(d.ad),dl:S(d.dl),pay:S(d.pay),dt:S(d.dt),gf:S(d.gf),nt:S(d.nt)}}
 
+function parseMsg(t){t=t.replace(/\r/g,'');const g=re=>(t.match(re)||[])[1]?.trim()||'';const n=g(/رقم الطلب:\*?\s*\*?(SH-[\d-]+)/);if(!n)return null;
+ const r=[];const re=/\*\d+\)\*\s*(.+)\n\s*(.+)\n\s*([\d.]+ \S+) × ([\d.]+) = \*?([\d.]+)/g;let m;while((m=re.exec(t)))r.push([m[1].trim()+' – '+m[2].trim(),m[3],+m[4],+m[5]]);
+ const b=[];t.split('\n').forEach((l,i,L)=>{if(/^\*?▫/.test(l)){b.push(l.replace(/\*/g,''));for(let k=i+1;k<L.length&&/^\s+◦/.test(L[k]);k++)b.push(L[k].replace(/\*/g,'').trim())}});
+ return{n,d:g(/التاريخ:\*?\s*([\d/]+)/),r,b,t:+(g(/الإجمالي(?: المستحق)?:\s*\*?([\d.]+)/))||r.reduce((a,x)=>a+x[3],0),nm:g(/الاسم:\s*(.+)/),ph:g(/الهاتف:\s*(.+)/),ad:g(/العنوان:\s*(.+)/),dl:g(/الاستلام:\s*(.+)/)||'',pay:g(/الدفع:\s*(.+)/),dt:g(/التاريخ المفضّل:\s*(.+)/),gf:g(/رسالة الإهداء:\s*(.+)/),nt:g(/ملاحظات:\s*(.+)/)}}
 async function addFrom(text){
- const ms=[...text.matchAll(/#inv=([A-Za-z0-9_-]+)/g)];
- if(!ms.length){toast('لم أجد رابط فاتورة في النص. تأكد أنك لصقت رسالة الطلب كاملة.');return}
+ const ms=[...text.matchAll(/(?:#inv=|SHAR3:)(z?[A-Za-z0-9_-]{20,})/g)];
+ if(!ms.length){const parts=text.split(/(?=\*?🧾 طلب جديد)/).map(parseMsg).filter(Boolean);let a=0,d=0;
+  for(const x0 of parts){const x=clean(x0);if(O.some(o=>o.n===x.n)){d++;continue}const no={...x,inv:'',s:'new',paid:false,memo:x.r.length?'':'التفاصيل في ملف الفاتورة PDF',added:Date.now(),h:[['new',now()]]};await mkTk(no);O.unshift(no);a++}
+  save();render();if(a||d)$('paste').value='';toast(a?`أُضيف ${a} طلب`+(d?` (و${d} موجود مسبقاً)`:''):d?'هذا الطلب موجود مسبقاً':'لم أتعرّف على الطلب. الصق رسالة الطلب كاملة أو استخدم ملف PDF.');return}
  let a=0,d=0;
  for(const m of ms){try{const x=clean(await zDec(m[1]));if(!x.n)continue;if(O.some(o=>o.n===x.n)){d++;continue}
   const no={...x,inv:m[1],s:'new',paid:false,memo:'',added:Date.now(),h:[['new',now()]]};await mkTk(no);O.unshift(no);a++}catch(e){}}
@@ -192,6 +199,11 @@ async function addFrom(text){
 $('apis').onclick=()=>{API=$('apiu').value.trim();AKEY=$('apik').value.trim();if(API&&!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(API)){toast('الرابط يجب أن يبدأ بـ https://script.google.com/macros/s/ وينتهي بـ /exec');return}
  localStorage.setItem('shar3-api',API);localStorage.setItem('shar3-key',AKEY);apiUI();if(API)sync()};
 $('sync').onclick=()=>sync();
+async function addPdfs(files){let txt='';for(const f of files){try{const u=new Uint8Array(await f.arrayBuffer());let s='';for(let i=0;i<u.length;i+=65536)s+=String.fromCharCode.apply(null,u.subarray(i,i+65536));const m=s.match(/SHAR3:(z[A-Za-z0-9_-]+)/);if(m)txt+=' SHAR3:'+m[1];}catch(e){}}
+ if(!txt){toast('هذا الملف ليس فاتورة من موقع الشرع، أو أنه قديم.');return}addFrom(txt)}
+$('pdfin').onchange=e=>{addPdfs([...e.target.files]);e.target.value=''};
+const dz=$('drop');['dragover','dragenter'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.style.background='#f6ecd9'}));dz.addEventListener('dragleave',()=>dz.style.background='#fffaf0');
+dz.addEventListener('drop',e=>{e.preventDefault();dz.style.background='#fffaf0';addPdfs([...e.dataTransfer.files].filter(f=>/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name)))});
 $('addb').onclick=()=>addFrom($('paste').value);
 $('pasteb').onclick=async()=>{try{const t=await navigator.clipboard.readText();$('paste').value=t;addFrom(t)}catch(e){toast('اسمح بالوصول للحافظة أو الصق يدوياً (Ctrl+V)')}};
 
