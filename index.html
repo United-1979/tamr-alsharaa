@@ -1,0 +1,216 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اطلب تمور الشرع</title>
+<meta name="claude:search" content="صفحة طلب تفاعلية لتمور فاخرة: يختار الزبون الأصناف والكميات فيظهر المجموع، ثم يرسل الطلب جاهزًا عبر واتساب. تصميم عنابي وذهبي بالعربية مع ترجمة إنجليزية. تشبه قائمة أسعار وسلة طلب لمتجر تمور.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<style>@font-face{font-family:Cairo;src:url(f/cairo-la-r.woff2);font-weight:400;unicode-range:U+0000-00FF,U+2000-206F}@font-face{font-family:Cairo;src:url(f/cairo-la-b.woff2);font-weight:700 900;unicode-range:U+0000-00FF,U+2000-206F}@font-face{font-family:Cairo;src:url(f/cairo-ar-r.woff2);font-weight:400;font-display:swap}@font-face{font-family:Cairo;src:url(f/cairo-ar-b.woff2);font-weight:600 900;font-display:swap}@font-face{font-family:Tajawal;src:url(f/tajawal-r.woff2);font-weight:400;font-display:swap}@font-face{font-family:Tajawal;src:url(f/tajawal-b.woff2);font-weight:600 900;font-display:swap}@font-face{font-family:Bahij;src:url(f/bahij-l.woff2);font-weight:400;font-display:swap}@font-face{font-family:Bahij;src:url(f/bahij-b.woff2);font-weight:600 900;font-display:swap}@font-face{font-family:Dubai;src:url(f/dubai-r.woff2);font-weight:400;font-display:swap}@font-face{font-family:Dubai;src:url(f/dubai-b.woff2);font-weight:600 900;font-display:swap}@font-face{font-family:Thmanyah;src:url(f/thm-r.woff2);font-weight:400;font-display:swap}@font-face{font-family:Thmanyah;src:url(f/thm-b.woff2);font-weight:600 900;font-display:swap}@font-face{font-family:ZIAN;src:url(f/zian-r.woff2);font-weight:400;font-display:swap}@font-face{font-family:ZIAN;src:url(f/zian-b.woff2);font-weight:600 900;font-display:swap}@font-face{font-family:Najwa;src:url(f/najwa.woff2);font-weight:100 900;font-display:swap}@font-face{font-family:Ummi;src:url(f/ummi.woff2);font-weight:100 900;font-display:swap}@font-face{font-family:ZainR;src:url(f/zain.woff2);font-weight:100 900;font-display:swap}@font-face{font-family:Hacen;src:url(f/hacen.woff2);font-weight:100 900;font-display:swap}@font-face{font-family:BCouncil;src:url(f/bc-b.woff2);font-weight:100 900;font-display:swap}@font-face{font-family:Muna;src:url(f/muna-b.woff2);font-weight:100 900;font-display:swap}@font-face{font-family:Kinafah;src:url(f/kinafah.woff2);font-weight:100 900;font-display:swap}
+:root{--fh:Thmanyah;--fb:Cairo;color-scheme:light dark;--bg:light-dark(#fbf6ee,#1a0a0e);--card:light-dark(#fff,#2a1217);--ink:light-dark(#2b1a1d,#f6ebe0);--mut:light-dark(#7a6360,#c9b3a6);--mar:#5c1622;--gold:#b8893b;--line:light-dark(#ecdcc4,#4a262c);--wa:#1f8f4e;
+/* النسبة الذهبية φ = 1.618: مسافات 5·8·13·21·34·55 وخطوط 16·26·42 */
+--s1:5px;--s2:8px;--s3:13px;--s4:21px;--s5:34px;--s6:55px;--t0:13px;--t1:16px;--t2:26px;--t3:clamp(26px,5vw,42px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--t1)/1.618 var(--fb),system-ui,sans-serif;overflow-x:clip}
+header{background:var(--mar);color:#fff;padding:var(--s5) var(--s3) var(--s4);text-align:center}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:var(--s4);padding:0 1cm;margin:0 calc(-1 * var(--s3))}
+.brand .w{width:min(45%,290px);height:auto}.brand .l{width:min(28%,179px);height:auto}
+h1{font:700 var(--t3)/1.1 var(--fh),serif;margin:var(--s4) 0 var(--s2)}
+header p{margin:0;color:#ecd3a8;font-size:var(--t1)}
+.hero{background:var(--mar)}.hero img{display:block;width:100%;max-width:1000px;margin:0 auto;aspect-ratio:4.236/1;object-fit:cover;object-position:50% 60%}
+.wrap{max-width:1000px;margin:0 auto;padding:0 var(--s3)}
+.gh{display:flex;align-items:center;gap:var(--s3);margin-top:var(--s5)}.gh img{width:89px;height:55px;object-fit:cover;border-radius:var(--s2);border:2px solid var(--gold);flex:none}.gh h2{margin:0}
+h2{font-family:var(--fh),serif;font-size:var(--t2);line-height:1.236;margin:var(--s5) 0 var(--s1);color:light-dark(var(--mar),#ecd3a8)}
+h2 small{display:block;font-family:var(--fb),sans-serif;font-size:var(--t1);color:var(--mut);font-weight:400;direction:ltr;text-align:right;line-height:1.618}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3);margin-top:var(--s3)}
+.it{background:var(--card);border:1px solid var(--line);border-radius:var(--s3);padding:var(--s4);display:flex;flex-direction:column;gap:var(--s3)}
+.it .n{font-weight:800;font-size:var(--t1)}.it .e{direction:ltr;text-align:right;color:var(--mut);font-size:var(--t0)}
+.it .p{font-family:var(--fh),serif;font-size:var(--t2);font-weight:800;color:light-dark(var(--mar),#ecd3a8);line-height:1}.it .p span{font-size:var(--t0);color:var(--mut);font-weight:600}
+.q{display:flex;align-items:center;gap:var(--s2);margin-top:auto}
+.q button{width:44px;height:44px;border-radius:var(--s3);border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 var(--t2) var(--fb);line-height:1;cursor:pointer}
+.q input{width:71px;height:44px;text-align:center;font:700 var(--t1) var(--fb);border:1px solid var(--line);border-radius:var(--s3);background:var(--card);color:var(--ink)}
+.q .u{color:var(--mut);font-size:var(--t0)}
+.it.on{border-color:var(--gold);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 40%,transparent)}
+form{background:var(--card);border:1px solid var(--line);border-radius:var(--s3);padding:var(--s4);margin-top:var(--s3);display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+label{display:block;font-weight:600;font-size:var(--t0);margin-bottom:var(--s1)}
+form input,form textarea{width:100%;font:16px var(--fb);padding:var(--s2) var(--s3);border:1px solid var(--line);border-radius:var(--s2);background:var(--bg);color:var(--ink)}
+.full{grid-column:1/-1}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.sum{position:sticky;bottom:0;background:var(--mar);color:#fff;margin-top:var(--s5);padding:var(--s3) var(--s3);box-shadow:0 -6px 20px #0003}
+.sum .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3);justify-content:space-between}
+.tot b{font-family:var(--fh),serif;font-size:var(--t2)}.tot div{color:#ecd3a8;font-size:var(--t0)}
+.wa{display:inline-flex;align-items:center;gap:var(--s2);background:var(--wa);color:#fff;text-decoration:none;font-weight:800;font-size:var(--t1);padding:var(--s3) var(--s5);border-radius:999px;min-height:55px}
+.wa[aria-disabled=true]{opacity:.5;pointer-events:none}
+.note{color:var(--mut);font-size:var(--t0);margin:var(--s3) 0 0}
+footer{text-align:center;color:var(--mut);font-size:var(--t0);padding:var(--s4) var(--s3) var(--s5)}
+#ed{position:fixed;inset:0 0 auto;z-index:20;background:#2b1a1d;color:#fff;padding:var(--s2) var(--s3);display:none;flex-wrap:wrap;gap:var(--s2) var(--s3);align-items:center;font:14px/1.4 system-ui,sans-serif;box-shadow:0 4px 16px #0006}
+.editing #ed{display:flex}.editing body{padding-top:var(--s6)}
+#ed label{display:inline;margin:0;font-weight:600;font-size:13px;color:#ecd3a8}#ed .g{display:flex;align-items:center;gap:var(--s1)}
+#ed select,#ed button{font:14px system-ui,sans-serif;padding:6px 8px;border-radius:6px;border:1px solid #6b4a4f;background:#3a2328;color:#fff;cursor:pointer}
+#ed select{min-width:150px}#ed button:hover{background:#5c1622}#ed .sep{width:1px;align-self:stretch;background:#6b4a4f}#ed #esel{color:#ecd3a8;font-size:12px;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ed .x{margin-inline-start:auto;background:var(--gold);border-color:var(--gold);color:#2b1a1d;font-weight:700}
+.editing [data-k]{outline:1px dashed color-mix(in srgb,var(--gold) 70%,transparent);outline-offset:2px;cursor:text}.editing [data-k].sel{outline:2px solid var(--gold)}
+.wel{max-width:760px;margin:var(--s5) auto 0;text-align:center;padding:var(--s4) var(--s4);border-block:1px solid var(--line)}
+.wel h2{margin:0 0 var(--s2);font-size:var(--t2)}.wel p{margin:0 0 var(--s2);font-size:var(--t1)}.wel .en{direction:ltr;color:var(--mut);font-size:var(--t0);margin:0}
+.bx{background:var(--card);border:1px solid var(--line);border-radius:var(--s3);padding:var(--s4);margin-top:var(--s3)}
+.bx h3{margin:0;font:700 var(--t2)/1.236 var(--fh),serif;color:light-dark(var(--mar),#ecd3a8)}.bx h3 small{display:block;font:400 var(--t0)/1.618 var(--fb);color:var(--mut);direction:ltr;text-align:right}
+.bt{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s3) 0}.bt label{display:flex;align-items:center;gap:var(--s2);border:1px solid var(--line);border-radius:999px;padding:var(--s1) var(--s3);margin:0;font-size:var(--t1);cursor:pointer}.bt label:has(input:checked){border-color:var(--gold);background:color-mix(in srgb,var(--gold) 15%,transparent)}
+.vl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:var(--s2)}
+.v{display:flex;align-items:center;gap:var(--s2);border:1px solid var(--line);border-radius:var(--s2);padding:var(--s2) var(--s3)}.v.on{border-color:var(--gold)}
+.v .t{flex:1}.v .t b{display:block;font-size:var(--t1);line-height:1.4}.v .t span{display:block;direction:ltr;text-align:right;color:var(--mut);font-size:12px;line-height:1.4}
+.v .q button{width:34px;height:34px;font-size:var(--t1)}.v .q input{width:48px;height:34px}
+.bs{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3);margin-top:var(--s3);padding-top:var(--s3);border-top:1px solid var(--line)}
+.addv{display:none;flex-wrap:wrap;gap:var(--s2);align-items:center;margin-top:var(--s3);padding:var(--s3);border:1px dashed var(--gold);border-radius:var(--s2)}.editing .addv{display:flex}
+.addv b{width:100%;font-size:var(--t0)}.addv input{flex:1 1 180px;font:15px var(--fb);padding:var(--s2);border:1px solid var(--line);border-radius:var(--s2);background:var(--bg);color:var(--ink)}
+.addv button,.del{font:700 14px var(--fb);padding:var(--s2) var(--s3);border-radius:var(--s2);border:1px solid var(--gold);background:var(--gold);color:#2b1a1d;cursor:pointer}
+.del{display:none;margin-top:var(--s1);background:transparent;color:#b3261e;border-color:#b3261e;padding:2px 8px;font-size:12px}.editing .del{display:inline-block}
+.lk{margin:var(--s2) 0 var(--s3);font-size:var(--t0);color:var(--mut)}.bx.locked .vl{opacity:.45;filter:grayscale(.6)}.bx.locked .lk{color:#b3261e;font-weight:700}
+.df{display:flex;align-items:center;gap:var(--s2);font-size:var(--t0);font-weight:700;margin:0 0 var(--s3);cursor:pointer}.df input{width:18px;height:18px;accent-color:var(--gold)}
+.pn{margin-top:var(--s3)}.pn+.pn{border-top:2px dashed var(--line);padding-top:var(--s3)}.pn h4{margin:0 0 var(--s2);font:700 var(--t1) var(--fh),serif;color:light-dark(var(--mar),#ecd3a8)}
+.cpy{font:600 13px var(--fb);padding:var(--s1) var(--s3);border-radius:var(--s2);border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.bx.locked .pn .vl{opacity:.45;filter:grayscale(.6)}
+#thx{position:fixed;inset:0;z-index:30;background:#0008;display:grid;place-items:center;padding:var(--s4)}#thx[hidden]{display:none}
+#thx .tc{background:var(--mar);color:#fff;max-width:440px;border-radius:var(--s4);padding:var(--s5) var(--s4);text-align:center;box-shadow:0 20px 60px #0008;border:2px solid var(--gold)}
+#thx h2{color:#fff;margin:var(--s3) 0}#thx p{margin:0 0 var(--s3);color:#f3e3cc}#thx .en{direction:ltr;font-size:var(--t0);color:#ecd3a8}#thx .small{font-size:var(--t0)}#thx a{color:#ecd3a8}
+#thx .sec{background:transparent;color:#fff;border:1px solid #ecd3a8;margin-inline-end:var(--s2)}#thx button{font:700 var(--t1) var(--fb);background:var(--gold);color:#2b1a1d;border:0;border-radius:999px;padding:var(--s2) var(--s5);cursor:pointer}
+.meter{font-weight:700}.meter.ok{color:var(--wa)}.meter.bad{color:#b3261e}
+@media(max-width:640px){.grid{gap:var(--s2)}.grid .it{padding:var(--s2);gap:var(--s2)}.grid .it .n{font-size:13px;line-height:1.35}.grid .it .e{font-size:11px;line-height:1.35}
+.grid .it .p{font-size:18px}.grid .it .p span{display:block;font-size:11px;margin-top:4px}.grid .q{gap:3px;justify-content:center}.grid .q button{width:30px;height:36px;font-size:18px;border-radius:var(--s2)}
+.grid .q input{width:38px;height:36px;font-size:14px;padding:0;border-radius:var(--s2)}.grid .q .u{display:none}}
+</style></head><body>
+<div id="ed" role="toolbar" aria-label="وضع التعديل">
+<div class="g"><label for="fh">خط العناوين</label><select id="fh"></select></div>
+<div class="g"><label for="fb">خط النصوص</label><select id="fb"></select></div>
+<span class="sep"></span>
+<div class="g"><label for="fs">خط النص المحدد</label><select id="fs" disabled></select>
+<button type="button" id="sm" title="تصغير" disabled>A−</button><button type="button" id="lg" title="تكبير" disabled>A+</button><button type="button" id="bd" title="عريض" disabled><b>B</b></button><span id="esel">اضغط على أي نص لتعديله</span></div>
+<span id="svs" style="font-size:12px;color:#9fd3a8"></span><span class="sep"></span><button type="button" id="cp">نسخ الإعدادات</button><button type="button" id="rs">إرجاع الأصل</button><button type="button" class="x" id="dn">إنهاء التعديل</button>
+</div>
+<header><div class="brand"><img class="w" src="words.png" alt="تمور فاخرة · Premium Dates"><img class="l" id="logo" src="logo.png" alt="الشرع · تأسست 1972"></div>
+<h1 data-k="h1">اطلب تمورك الآن</h1><p data-k="sub">اختر الأصناف والكمية، ثم أرسل طلبك عبر واتساب · Order via WhatsApp</p></header>
+<div class="hero"><img src="dates.jpg" alt="تمور الشرع محشوة بالمكسرات ومغطسة بالشوكولا"></div>
+<section class="wrap"><div class="wel"><h2 data-k="w1">أهلاً وسهلاً بكم في تمور الشرع</h2>
+<p data-k="w2">منذ عام 1972 ونحن نختار لكم أجود التمور ونقدّمها بلمسة فاخرة تليق بضيافتكم وهداياكم. ويسعدنا أن نلبّي جميع طلباتكم، ونخصّص لكم التعبئة والكميات والتغليف بالأسلوب الذي يناسب مناسبتكم: أعراس، أعياد، هدايا شركات، أو ضيافة المنزل.</p>
+<p data-k="w3">اختاروا ما يعجبكم من القائمة، أو راسلونا على واتساب لنصمّم طلبكم الخاص.</p>
+<p class="en" data-k="w4">Welcome to Al Sharaa Premium Dates. Since 1972 we have been selecting the finest dates for you. We are happy to customise packaging, quantities and presentation for weddings, Eid, corporate gifts or home hospitality.</p></div></section>
+<main class="wrap" id="list"></main>
+<section class="wrap" id="custom"><h2><span data-k="cb1">صمّم بوكسك الخاص</span><small data-k="cb2">Build your own box · 20 pieces, up to 5 varieties, max 5 per variety</small></h2>
+<p class="note" data-k="cb3">اختر البوكس (كلاسيك أو فاخر) من القائمة أعلاه أولاً، ثم حدّد محتواه هنا: 20 قطعة في 5 صفوف، حتى 5 أنواع، وبحدّ أقصى 5 حبات من كل نوع.</p><div id="boxes"></div></section>
+<div class="wrap"><h2><span data-k="od">بيانات الطلب</span><small>Order details</small></h2>
+<form id="f"><div><label for="nm">الاسم · Name</label><input id="nm" autocomplete="name"></div>
+<div><label for="ph">رقم الهاتف · Phone</label><input id="ph" type="tel" autocomplete="tel" inputmode="tel"></div>
+<div class="full"><label for="ad">العنوان أو طريقة الاستلام · Address / pickup</label><input id="ad"></div>
+<div class="full"><label for="nt">ملاحظات · Notes</label><textarea id="nt" rows="2"></textarea></div></form>
+<p class="note" data-k="note">الأسعار بالريال العُماني وتشمل التعبئة · Prices in OMR. يتم تأكيد الطلب والتوصيل عبر واتساب.</p></div>
+<div class="sum"><div class="wrap"><div class="tot"><div id="cnt">لم تختر أي صنف بعد</div><b id="tot">0.000 ر.ع</b></div>
+<a class="wa" id="wa" href="https://wa.me/96879998616" aria-disabled="true">إرسال الطلب عبر واتساب</a></div></div>
+<div id="thx" role="dialog" aria-modal="true" aria-labelledby="thx-t" hidden><div class="tc"><img src="logo.png" alt="" width="110"><h2 id="thx-t" data-k="tx1">شكراً لكم، سيتم تجهيز طلبكم</h2>
+<p data-k="tx2">سيتواصل معكم فريق خدمة العملاء لتأكيد استلام الطلب وموعد التسليم، وسنرسل لكم الفاتورة وتفاصيل التحويل عبر واتساب.</p><p class="small">رقم طلبكم: <b id="thx-n" dir="ltr"></b></p>
+<p class="en" data-k="tx3">Thank you! Your order will be prepared. Our customer service team will contact you to confirm receipt and the delivery time.</p>
+<p class="small">تأكدوا من الضغط على «إرسال» داخل واتساب. لم يفتح واتساب؟ <a id="thx-a" href="https://wa.me/96879998616">اضغط هنا</a> أو انسخ الطلب وأرسله إلى <span dir="ltr">+968 7999 8616</span></p><button type="button" id="thx-c" class="sec">نسخ الطلب</button> <button type="button" id="thx-x">تم</button></div></div>
+<footer><span data-k="ft">واتساب: <span dir="ltr">+968 7999 8616</span> · الشرع – تمور فاخرة · منذ 1972</span></footer>
+<script id="cfg" type="application/json">{}</script>
+<script>{
+const G=[{t:'تمر مجدول محشو بالمكسرات ومغطّس بالشوكولا',e:'Medjool Dates Stuffed with Nuts & Chocolate-Coated',k:'m',img:'g-m.jpg',items:[
+ {id:'m1',n:'كيلو بدون تعبئة',e:'Per Kilo (Unpacked)',p:12.8,u:'كغ',s:.5},
+ {id:'m2',n:'بوكس كلاسيك · 550 غرام',e:'Classic Box · 550 g',p:7.5,u:'بوكس',s:1},
+ {id:'m3',n:'بوكس فاخر · 550 غرام',e:'Luxury Box · 550 g',p:8.5,u:'بوكس',s:1}]},
+{t:'تمر خلاص سلطاني محشو بالمكسرات',e:'Sultani Khalas Dates Stuffed with Nuts',k:'k',img:'',items:[
+ {id:'k1',n:'كيلو بدون تعبئة',e:'Per Kilo (Unpacked)',p:8.5,u:'كغ',s:.5},
+ {id:'k2',n:'بوكس كلاسيك · 380 غرام',e:'Classic Box · 380 g',p:3.9,u:'بوكس',s:1},
+ {id:'k3',n:'بوكس فاخر · 380 غرام',e:'Luxury Box · 380 g',p:4.9,u:'بوكس',s:1}]}];
+const $=i=>document.getElementById(i),f3=n=>n.toFixed(3);
+$('list').innerHTML=G.map(g=>`<div class="gh">${g.img?`<img src="${g.img}" alt="">`:''}<h2><span data-k="gt-${g.k}" id="gt-${g.k}">${g.t}</span><small data-k="ge-${g.k}">${g.e}</small></h2></div><div class="grid">${g.items.map(i=>`<div class="it" id="c-${i.id}"><div><div class="n" data-k="n-${i.id}" id="n-${i.id}">${i.n}</div><div class="e" data-k="e-${i.id}">${i.e}</div></div><div class="p">${f3(i.p)} <span>ر.ع / ${i.u==='كغ'?'كيلو':'بوكس'}</span></div><div class="q"><button type="button" data-d="-1" data-i="${i.id}" aria-label="إنقاص">−</button><input id="${i.id}" type="number" min="0" step="${i.s}" value="0" inputmode="decimal" aria-label="الكمية ${i.n}"><button type="button" data-d="1" data-i="${i.id}" aria-label="زيادة">+</button><span class="u">${i.u}</span></div></div>`).join('')}</div>`).join('');
+/* ===== تخصيص البوكس ===== */
+const BX=[{k:'bm',t:'بوكس تمر مجدول محشو ومغطّس بالشوكولا',e:'Medjool Dates Stuffed & Chocolate-Coated · Custom Box',sz:'550 غرام',link:['m2','m3'],v:[
+['ma','محشو بالفول السوداني','مغطّس بالشوكولاتة الداكنة ومزيّن بلمسات ذهبية','Peanut-Stuffed · Dark Chocolate & Golden Touches'],
+['mb','محشو بالفول السوداني والمكسرات','مغطّس بالشوكولاتة البيضاء ومزيّن بالورد','Peanut & Nut-Stuffed · White Chocolate & Rose Petals'],
+['mc','محشو بجوز الهند والمكسرات','مغطّس بالشوكولاتة الداكنة','Coconut & Nut-Stuffed · Dark Chocolate'],
+['md','محشو بجوز الهند والمكسرات','مغطّس بالشوكولاتة البيضاء','Coconut & Nut-Stuffed · White Chocolate'],
+['me','محشو بجوز الهند والمكسرات','مغطّس بالشوكولاتة البيضاء ومزيّن باللوز','Coconut & Nut-Stuffed · White Chocolate & Almonds'],
+['mf','محشو بالبندق والمكسرات','مغطّس بالشوكولاتة البيضاء ومزيّن بجوز الهند','Hazelnut & Nut-Stuffed · White Chocolate & Coconut'],
+['mg','محشو بالبندق والمكسرات','مغطّس بالشوكولاتة الداكنة ومغطّى بالكاكاو','Hazelnut & Nut-Stuffed · Dark Chocolate & Cocoa'],
+['mh','محشو بالفستق والمكسرات','مغطّس بالشوكولاتة البيضاء ومزيّن بجوز البيكان','Pistachio & Nut-Stuffed · White Chocolate & Pecans'],
+['mi','محشو بالفستق والمكسرات','مغطّس بالشوكولاتة الداكنة ومزيّن باللوتس','Pistachio & Nut-Stuffed · Dark Chocolate & Lotus']]},
+{k:'bk',t:'بوكس تمر خلاص سلطاني محشو بالمكسرات',e:'Sultani Khalas Dates Stuffed with Nuts · Custom Box',sz:'380 غرام',link:['k2','k3'],v:[
+['ka','محشو بالكاجو','','Cashew-Stuffed'],['kb','محشو باللوز','','Almond-Stuffed'],['kc','محشو بجوز البيكان','','Pecan-Stuffed'],['kd','محشو بالفستق','','Pistachio-Stuffed'],['ke','محشو بالبندق','','Hazelnut-Stuffed']]}];
+const PCS=20,MAXV=5,MAXP=5;
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+BX.forEach(b=>b.v0=b.v);let addSig='';
+function renderBoxes(add){const sig=JSON.stringify(add||{});if(sig===addSig&&$('bm'))return;addSig=sig;const keep={};document.querySelectorAll('#boxes input').forEach(i=>keep[i.id]=i.type==='checkbox'?i.checked:i.value);
+ BX.forEach(b=>{b.v=b.v0.concat((Array.isArray(add?.[b.k])?add[b.k]:[]).filter(x=>Array.isArray(x)&&/^x[a-z0-9]{1,20}$/.test(x[0])).map(x=>[x[0],String(x[1]||'').slice(0,80),String(x[2]||'').slice(0,120),String(x[3]||'').slice(0,120)]));b.ps=null});
+ $('boxes').innerHTML=BX.map(b=>`<div class="bx" id="${b.k}"><h3 data-k="${b.k}-t">${b.t} · ${b.sz}<small>${b.e} · 20 pcs</small></h3>
+<p class="lk" id="${b.k}-lk"></p><label class="df" id="${b.k}-dfl"><input type="checkbox" id="${b.k}-diff"> تشكيلة مختلفة لكل بوكس · Different mix per box</label>
+<div id="${b.k}-ps"></div>
+<div class="addv"><b>إضافة نوع جديد لهذا البوكس:</b><input id="${b.k}-na" placeholder="الحشوة، مثال: محشو بالتين" aria-label="اسم النوع"><input id="${b.k}-nc" placeholder="التغطيس والتزيين (اختياري)" aria-label="الوصف"><input id="${b.k}-ne" dir="ltr" placeholder="English name (optional)" aria-label="English name"><button type="button" data-add="${b.k}">+ أضف النوع</button></div></div>`).join('');
+ window.__keep=keep;Object.entries(keep).forEach(([id,v])=>{const i=$(id);if(i){if(i.type==='checkbox')i.checked=v;else i.value=v}});if(R.classList.contains('editing'))edit(true)}
+function panel(b,i,lab){const P=b.k+'p'+i;return`<div class="pn" id="${P}" data-b="${b.k}">${lab?`<h4>${lab}</h4>`:''}<div class="vl">${b.v.map(([id,a,c,e])=>`<div class="v" id="r-${P}-${id}"><div class="t"><b>${esc(a)}</b>${c?`<b style="font-weight:400;font-size:var(--t0)">${esc(c)}</b>`:''}<span>${esc(e)}</span>${id[0]==='x'&&i===0?`<button type="button" class="del" data-del="${id}" data-bk="${b.k}">حذف النوع</button>`:''}</div><div class="q"><button type="button" data-p="-1" data-v="${P}-${id}" aria-label="إنقاص">−</button><input id="${P}-${id}" data-vid="${id}" type="number" min="0" max="5" step="1" value="0" inputmode="numeric" aria-label="عدد القطع ${esc(a)} ${esc(c)}"><button type="button" data-p="1" data-v="${P}-${id}" aria-label="زيادة">+</button></div></div>`).join('')}</div><div class="bs"><span class="meter" id="${P}-m"></span>${i>0?`<button type="button" class="cpy" data-cpy="${P}">نسخ تشكيلة البوكس السابق</button>`:''}</div></div>`}
+function renderPanels(b,labs){const box=$(b.k+'-ps'),keep={...(window.__keep||{})};box.querySelectorAll('input').forEach(x=>keep[x.id]=x.value);window.__keep=keep;
+ box.innerHTML=labs.map((l,i)=>panel(b,i,l)).join('');box.querySelectorAll('input').forEach(x=>{if(keep[x.id]!=null)x.value=keep[x.id]});b.pc=labs.length}
+const R=document.documentElement;renderBoxes();
+const pv=id=>Math.max(0,parseInt($(id)?.value)||0),MAXPN=20;
+function boxCalc(){let lines=[],warn=false;
+ BX.forEach(b=>{const q=id=>Math.max(0,parseFloat($(id).value)||0),cl=q(b.link[0]),lx=q(b.link[1]),bn=cl+lx,box=$(b.k),lk=$(b.k+'-lk'),df=$(b.k+'-diff'),diff=df.checked&&bn>1;
+  const kinds=[...Array(cl).fill('كلاسيك'),...Array(lx).fill('فاخر')].slice(0,MAXPN);
+  const labs=!bn?[null]:diff?kinds.map((k,i)=>`بوكس ${i+1} · ${k}`):[null];
+  const sig=labs.join('|');if(b.ps!==sig){renderPanels(b,labs);b.ps=sig}
+  box.classList.toggle('locked',!bn);$(b.k+'-dfl').style.display=bn>1?'':'none';
+  box.querySelectorAll('.pn input,.pn button').forEach(x=>x.disabled=!bn);
+  if(!bn){box.querySelectorAll('.pn input').forEach(x=>x.value=0);lk.textContent='🔒 اختر «بوكس كلاسيك» أو «بوكس فاخر» من القائمة أعلاه أولاً، ثم اختر أنواع التمور هنا.'}
+  else lk.textContent=`✓ البوكسات المختارة: ${[cl&&cl+' كلاسيك',lx&&lx+' فاخر'].filter(Boolean).join(' + ')}. `+(diff?'اختر تشكيلة كل بوكس على حدة.':bn>1?'التشكيلة نفسها لكل البوكسات، أو فعّل «تشكيلة مختلفة لكل بوكس».':'اختر محتوى البوكس، أو اتركه فارغاً لنختار لك تشكيلة متنوعة.');
+  let all0=true;
+  box.querySelectorAll('.pn').forEach((pn,i)=>{const ins=[...pn.querySelectorAll('.vl input')],used=ins.filter(x=>pv(x.id)>0),n=used.reduce((a,x)=>a+pv(x.id),0);
+   ins.forEach(x=>$('r-'+x.id).classList.toggle('on',pv(x.id)>0));
+   const over=used.some(x=>pv(x.id)>MAXP),ok=n===PCS&&used.length<=MAXV&&!over,m=$(pn.id+'-m');
+   m.textContent=bn?`${n} / ${PCS} قطعة · ${used.length} / ${MAXV} أنواع`+(over?' · الحد 5 حبات للنوع':n>PCS?' · زِد عن 20':used.length>MAXV?' · الحد 5 أنواع':n&&n<PCS?` · باقي ${PCS-n}`:''):'';
+   m.className='meter '+(ok?'ok':n?'bad':'');pn.classList.toggle('on',ok);
+   if(!bn)return;const head=diff?`▫ ${labs[i]} – ${b.t}`:`▫ محتوى ${b.t}${bn>1?` (لكل بوكس من ${bn})`:''}`;
+   if(n){all0=false;if(ok)lines.push(head+':\n'+used.map(x=>{const v=b.v.find(v=>v[0]===x.dataset.vid);return`   - ${pv(x.id)} قطعة: ${v[1]}${v[2]?' – '+v[2]:''}`}).join('\n'));else warn=true}
+   else lines.push(head+': تشكيلة متنوعة حسب اختيار المحل')});
+  if(diff&&bn>MAXPN)lines.push(`▫ باقي بوكسات ${b.t} (${bn-MAXPN}): تشكيلة متنوعة`)});
+ return{tot:0,lines,c:0,warn}}
+document.addEventListener('click',e=>{const c=e.target.closest('button[data-cpy]');if(c&&!c.disabled){const pn=$(c.dataset.cpy),prev=pn.previousElementSibling;pn.querySelectorAll('.vl input').forEach(x=>{const y=prev.querySelector(`[data-vid="${x.dataset.vid}"]`);x.value=y?y.value:0});upd();return}
+ const b=e.target.closest('button[data-v]');if(!b||b.disabled)return;const el=$(b.dataset.v),pn=el.closest('.pn'),ins=[...pn.querySelectorAll('.vl input')],n=ins.reduce((a,x)=>a+pv(x.id),0),d=+b.dataset.p;
+ if(d>0&&(n>=PCS||pv(el.id)>=MAXP))return;if(d>0&&!pv(el.id)&&ins.filter(x=>pv(x.id)>0).length>=MAXV)return;el.value=Math.max(0,pv(el.id)+d);upd()});
+const _d=new Date(),ON='SH-'+String(_d.getFullYear()).slice(2)+String(_d.getMonth()+1).padStart(2,'0')+String(_d.getDate()).padStart(2,'0')+'-'+String(_d.getHours()).padStart(2,'0')+String(_d.getMinutes()).padStart(2,'0');
+const all=G.flatMap(g=>g.items.map(i=>({...i,g})));
+function upd(){let tot=0,c=0,lines=[];const B=boxCalc();
+ all.forEach(i=>{const q=Math.max(0,parseFloat($(i.id).value)||0);$('c-'+i.id).classList.toggle('on',q>0);if(q>0){const s=q*i.p;tot+=s;c++;lines.push(`• ${$('gt-'+i.g.k).textContent.trim()} – ${$('n-'+i.id).textContent.trim()}\n  ${q} ${i.u} × ${f3(i.p)} = ${f3(s)} ر.ع`)}});
+ tot+=B.tot;c+=B.c;lines.push(...B.lines);$('tot').textContent=f3(tot)+' ر.ع';$('cnt').textContent=c?`${c} ${c===1?'صنف':'أصناف'} في طلبك · المجموع`:'لم تختر أي صنف بعد';
+ const v=x=>$(x).value.trim();
+ const msg=['السلام عليكم، أرغب بطلب من تمور الشرع:',`رقم الطلب: ${ON}`,'',...lines,'',`المجموع: ${f3(tot)} ر.ع`,v('nm')&&`الاسم: ${v('nm')}`,v('ph')&&`الهاتف: ${v('ph')}`,v('ad')&&`العنوان: ${v('ad')}`,v('nt')&&`ملاحظات: ${v('nt')}`].filter(x=>x!==''&&x!==false).join('\n');
+ const a=$('wa');a.href='https://wa.me/96879998616?text='+encodeURIComponent(msg);a.setAttribute('aria-disabled',c&&!B.warn?'false':'true');if(B.warn)$('cnt').textContent='أكمل محتوى البوكس (20 قطعة) أو أفرغه لإرسال الطلب'}
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const i=all.find(x=>x.id===b.dataset.i),el=$(i.id);el.value=Math.max(0,Math.round(((parseFloat(el.value)||0)+b.dataset.d*i.s)*10)/10);upd()});
+document.addEventListener('input',upd);document.addEventListener('change',upd);upd();
+/* وضع التعديل: اضغط مرتين على الشعار أو أضف #edit للرابط */
+const F=[['Cairo','القاهرة Cairo'],['Thmanyah','ثمانية Serif'],['Tajawal','تجوال Tajawal'],['Bahij','بهيج TheSans'],['Dubai','دبي Dubai'],['ZIAN','زيان ZIAN'],['Najwa','نجوى Najwa'],['Ummi','أمّي Ummi'],['ZainR','زين مدوّر'],['Hacen','هاشم تونس'],['BCouncil','المجلس الثقافي البريطاني'],['Muna','منى Muna'],['Kinafah','كنافة Kinafah']];
+const KEY='shar3-style',D={h:'Thmanyah',b:'Cairo',el:{},add:{}};let CFG={};try{CFG=JSON.parse($('cfg').textContent)||{}}catch{}
+let st={...structuredClone(D),...CFG};try{const l=JSON.parse(localStorage.getItem(KEY));if(l&&(l._t||0)>(st._t||0))st={...structuredClone(D),...l}}catch{}st.el??={};
+const okF=v=>F.some(f=>f[0]===v)?v:'';let ref=null,live=false,tm;
+const opt=(x)=>F.map(([v,n])=>`<option value="${v}" style="font-family:${v}">${n}</option>`).join('');
+$('fh').innerHTML=opt();$('fb').innerHTML=opt();$('fs').innerHTML='<option value="">— حسب النوع —</option>'+opt();
+const sv=t=>{$('svs').textContent=t};
+const save=()=>{st._t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}
+ if(ref&&live){sv('جارٍ الحفظ…');clearTimeout(tm);tm=setTimeout(()=>ref.set(JSON.parse(JSON.stringify(st))).then(()=>sv('✓ محفوظ ويظهر للزبائن')).catch(()=>sv('محفوظ على جهازك فقط')),700)}else sv('محفوظ على جهازك فقط')};
+(async()=>{try{const db=await window.claude?.use?.('db');if(!db)return;ref=db.doc('site/config');
+ ref.onSnapshot(x=>{if(x.metadata?.fromCache)return;live=true;if(!x.exists)return;const d=JSON.parse(JSON.stringify(x.data()));if(R.classList.contains('editing')&&(st._t||0)>(d._t||0))return;st={...structuredClone(D),...d};st.el??={};apply()},()=>{})}catch{}})();
+function apply(){renderBoxes(st.add);const h=okF(st.h)||D.h,b=okF(st.b)||D.b;R.style.setProperty('--fh',h);R.style.setProperty('--fb',b);$('fh').value=h;$('fb').value=b;
+ document.querySelectorAll('[data-k]').forEach(e=>{const o=st.el[e.dataset.k]||{};if(o.t!=null&&e.textContent!==o.t)e.textContent=o.t;e.style.fontFamily=okF(o.f);e.style.fontSize=+o.s>0?(+o.s)+'px':'';e.style.fontWeight=/^[1-9]00$/.test(o.w)?o.w:'';});upd()}
+let cur=null;const O=()=>st.el[cur.dataset.k]??={};
+function pick(e){cur?.classList.remove('sel');cur=e;e.classList.add('sel');['fs','sm','lg','bd'].forEach(i=>$(i).disabled=false);$('fs').value=O().f||'';$('esel').textContent='محدد: '+e.textContent.trim().slice(0,30)}
+function edit(on){R.classList.toggle('editing',on);document.querySelectorAll('[data-k]').forEach(e=>e.contentEditable=on?'plaintext-only':'false');if(!on){cur?.classList.remove('sel');cur=null}}
+$('logo').addEventListener('dblclick',()=>edit(true));if(/edit/.test(location.hash))edit(true);
+document.addEventListener('click',e=>{if(!R.classList.contains('editing'))return;const k=e.target.closest('[data-k]');if(k)pick(k)});
+document.addEventListener('input',e=>{const k=e.target.closest?.('[data-k]');if(k&&R.classList.contains('editing')){(st.el[k.dataset.k]??={}).t=k.textContent;save();upd()}});
+$('fh').onchange=e=>{st.h=e.target.value;save();apply()};$('fb').onchange=e=>{st.b=e.target.value;save();apply()};
+$('fs').onchange=e=>{if(!cur)return;O().f=e.target.value;save();apply()};
+const sz=d=>{if(!cur)return;const o=O();o.s=Math.max(10,Math.round((o.s||parseFloat(getComputedStyle(cur).fontSize))*(d>0?1.1:1/1.1)));save();apply()};
+$('sm').onclick=()=>sz(-1);$('lg').onclick=()=>sz(1);$('bd').onclick=()=>{if(!cur)return;const o=O();o.w=(o.w||getComputedStyle(cur).fontWeight)>=600?'400':'800';save();apply()};
+$('rs').onclick=async()=>{const bt=$('rs');if(bt.dataset.ok!=='1'){bt.dataset.ok='1';bt.textContent='اضغط مرة ثانية للتأكيد';setTimeout(()=>{bt.dataset.ok='';bt.textContent='إرجاع الأصل'},4000);return}st={...structuredClone(D),_t:Date.now()};try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}if(ref&&live)try{await ref.set(st)}catch{}location.reload()};$('dn').onclick=()=>edit(false);
+$('cp').onclick=async()=>{const t=JSON.stringify(st);try{await navigator.clipboard.writeText(t);$('cp').textContent='تم النسخ ✓'}catch{const a=document.createElement('textarea');a.value=t;a.readOnly=true;a.style.cssText='width:220px;height:34px;font:11px monospace';$('ed').append(a);a.select()}setTimeout(()=>$('cp').textContent='نسخ الإعدادات',2000)};
+document.addEventListener('click',e=>{const a=e.target.closest('button[data-add]');if(a){const k=a.dataset.add,n=$(k+'-na').value.trim();if(!n){$(k+'-na').focus();return}
+ st.add??={};(st.add[k]??=[]).push(['x'+Date.now().toString(36),n,$(k+'-nc').value.trim(),$(k+'-ne').value.trim()]);save();renderBoxes(st.add);upd();return}
+ const d=e.target.closest('button[data-del]');if(d){const k=d.dataset.bk;st.add[k]=(st.add[k]||[]).filter(x=>x[0]!==d.dataset.del);save();renderBoxes(st.add);upd()}});
+$('wa').addEventListener('click',()=>{if($('wa').getAttribute('aria-disabled')==='true')return;$('thx-a').href=$('wa').href;$('thx-n').textContent=ON;setTimeout(()=>{$('thx').hidden=false;$('thx-x').focus()},400)});
+$('thx-x').onclick=()=>{$('thx').hidden=true};$('thx-c').onclick=async()=>{const t=decodeURIComponent($('wa').href.split('text=')[1]||'');try{await navigator.clipboard.writeText(t);$('thx-c').textContent='تم النسخ ✓'}catch{$('thx-c').textContent='تعذّر النسخ'}};document.addEventListener('keydown',e=>{if(e.key==='Escape')$('thx').hidden=true});
+apply();
+}</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>
