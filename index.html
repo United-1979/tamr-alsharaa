@@ -170,13 +170,14 @@ document.addEventListener('click',e=>{const c=e.target.closest('button[data-cpy]
  const b=e.target.closest('button[data-v]');if(!b||b.disabled)return;const el=$(b.dataset.v),pn=el.closest('.pn'),ins=[...pn.querySelectorAll('.vl input')],n=ins.reduce((a,x)=>a+pv(x.id),0),d=+b.dataset.p;
  if(d>0&&(n>=PCS||pv(el.id)>=MAXP))return;if(d>0&&!pv(el.id)&&ins.filter(x=>pv(x.id)>0).length>=MAXV)return;el.value=Math.max(0,pv(el.id)+d);upd()});
 const _d=new Date(),ON='SH-'+String(_d.getFullYear()).slice(2)+String(_d.getMonth()+1).padStart(2,'0')+String(_d.getDate()).padStart(2,'0')+'-'+String(_d.getHours()).padStart(2,'0')+String(_d.getMinutes()).padStart(2,'0');
+const DESK=!matchMedia('(pointer:coarse)').matches&&!/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
 const all=G.flatMap(g=>g.items.map(i=>({...i,g})));
 function upd(){let tot=0,c=0,lines=[];const B=boxCalc();
  all.forEach(i=>{const q=Math.max(0,parseFloat($(i.id).value)||0);$('c-'+i.id).classList.toggle('on',q>0);if(q>0){const s=q*i.p;tot+=s;c++;lines.push(`• ${$('gt-'+i.g.k).textContent.trim()} – ${$('n-'+i.id).textContent.trim()}\n  ${q} ${i.u} × ${f3(i.p)} = ${f3(s)} ر.ع`)}});
  tot+=B.tot;c+=B.c;lines.push(...B.lines);$('tot').textContent=f3(tot)+' ر.ع';$('cnt').textContent=c?`${c} ${c===1?'صنف':'أصناف'} في طلبك · المجموع`:'لم تختر أي صنف بعد';
  const v=x=>$(x).value.trim();
  const msg=['السلام عليكم، أرغب بطلب من تمور الشرع:',`رقم الطلب: ${ON}`,'',...lines,'',`المجموع: ${f3(tot)} ر.ع`,v('nm')&&`الاسم: ${v('nm')}`,v('ph')&&`الهاتف: ${v('ph')}`,v('ad')&&`العنوان: ${v('ad')}`,v('nt')&&`ملاحظات: ${v('nt')}`].filter(x=>x!==''&&x!==false).join('\n');
- const a=$('wa');a.href='https://wa.me/96879998616?text='+encodeURIComponent(msg);a.setAttribute('aria-disabled',c&&!B.warn?'false':'true');if(B.warn)$('cnt').textContent='أكمل محتوى البوكس (20 قطعة) أو أفرغه لإرسال الطلب'}
+ const a=$('wa');a.href=(DESK?'https://web.whatsapp.com/send?phone=96879998616&text=':'https://api.whatsapp.com/send?phone=96879998616&text=')+encodeURIComponent(msg);a.setAttribute('aria-disabled',c&&!B.warn?'false':'true');if(B.warn)$('cnt').textContent='أكمل محتوى البوكس (20 قطعة) أو أفرغه لإرسال الطلب'}
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const i=all.find(x=>x.id===b.dataset.i),el=$(i.id);el.value=Math.max(0,Math.round(((parseFloat(el.value)||0)+b.dataset.d*i.s)*10)/10);upd()});
 document.addEventListener('input',upd);document.addEventListener('change',upd);upd();
 /* وضع التعديل: اضغط مرتين على الشعار أو أضف #edit للرابط */
