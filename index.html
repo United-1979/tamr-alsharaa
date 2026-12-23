@@ -65,7 +65,7 @@ footer{text-align:center;color:var(--mut);font-size:var(--t0);padding:var(--s4) 
 .df{display:flex;align-items:center;gap:var(--s2);font-size:var(--t0);font-weight:700;margin:0 0 var(--s3);cursor:pointer}.one{font-weight:700;margin-bottom:var(--s2)}.nv{font:700 15px var(--fb);padding:6px 10px;border-radius:var(--s2);border:1px solid var(--gold);background:var(--bg);color:var(--ink)}.df input{width:18px;height:18px;accent-color:var(--gold)}
 .pn{margin-top:var(--s3)}.pn+.pn{border-top:2px dashed var(--line);padding-top:var(--s3)}.pn h4{margin:0 0 var(--s2);font:700 var(--t1) var(--fh),serif;color:light-dark(var(--mar),#ecd3a8)}
 .cpy{font:600 13px var(--fb);padding:var(--s1) var(--s3);border-radius:var(--s2);border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-.bx.locked .pn .vl{opacity:.45;filter:grayscale(.6)}
+.bx.locked .pn,.bx.locked .df{display:none}
 #thx{position:fixed;inset:0;z-index:30;background:#0008;display:grid;place-items:center;padding:var(--s4)}#thx[hidden]{display:none}
 #thx .tc{background:var(--mar);color:#fff;max-width:440px;border-radius:var(--s4);padding:var(--s5) var(--s4);text-align:center;box-shadow:0 20px 60px #0008;border:2px solid var(--gold)}
 #thx h2{color:#fff;margin:var(--s3) 0}#thx p{margin:0 0 var(--s3);color:#f3e3cc}#thx .en{direction:ltr;font-size:var(--t0);color:#ecd3a8}#thx .small{font-size:var(--t0)}#thx a{color:#ecd3a8}
@@ -80,6 +80,8 @@ footer{text-align:center;color:var(--mut);font-size:var(--t0);padding:var(--s4) 
 .in{font-size:12px;color:#7a6360;text-align:center;margin-top:var(--s4)}.ia{display:flex;gap:var(--s2);justify-content:center;margin-top:var(--s3)}
 .ia button{font:700 15px var(--fb);padding:var(--s2) var(--s4);border-radius:999px;border:1px solid var(--gold);background:var(--gold);color:#2b1a1d;cursor:pointer}.ia .sec{background:#fff}
 @media print{body>*:not(#inv){display:none!important}#inv{position:static;background:none;padding:0;overflow:visible}.iv{max-width:none;border-radius:0;padding:12mm}.ia{display:none}.ih,.iv th,.iv tfoot td{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+label i,.lb i{color:#b3261e;font-style:normal}.lb{display:block;font-weight:600;font-size:var(--t0);margin-bottom:var(--s1)}#f .bt{margin:0}#f .bt label{font-size:var(--t0);font-weight:600}
+#f input[type=date]{min-height:42px}#f input[type=radio]{width:auto;padding:0;margin:0}[hidden]{display:none!important}
 .meter{font-weight:700}.meter.ok{color:var(--wa)}.meter.bad{color:#b3261e}
 @media(max-width:640px){.grid{gap:var(--s2)}.grid .it{padding:var(--s2);gap:var(--s2)}.grid .it .n{font-size:13px;line-height:1.35}.grid .it .e{font-size:11px;line-height:1.35}
 .grid .it .p{font-size:18px}.grid .it .p span{display:block;font-size:11px;margin-top:4px}.grid .q{gap:3px;justify-content:center}.grid .q button{width:30px;height:36px;font-size:18px;border-radius:var(--s2)}
@@ -104,23 +106,27 @@ footer{text-align:center;color:var(--mut);font-size:var(--t0);padding:var(--s4) 
 <section class="wrap" id="custom"><h2><span data-k="cb1">صمّم بوكسك الخاص</span><small data-k="cb2">Build your own box · 20 pieces, 1 to 5 varieties</small></h2>
 <p class="note" data-k="cb3">اختر البوكس (كلاسيك أو فاخر) من القائمة أعلاه أولاً، ثم حدّد محتواه هنا: 20 قطعة، واختر عدد الأنواع من نوع واحد إلى 5 أنواع، ووزّع القطع بينها كما تحب.</p><div id="boxes"></div></section>
 <div class="wrap"><h2><span data-k="od">بيانات الطلب</span><small>Order details</small></h2>
-<form id="f"><div><label for="nm">الاسم · Name</label><input id="nm" autocomplete="name"></div>
-<div><label for="ph">رقم الهاتف · Phone</label><input id="ph" type="tel" autocomplete="tel" inputmode="tel"></div>
-<div class="full"><label for="ad">العنوان أو طريقة الاستلام · Address / pickup</label><input id="ad"></div>
+<form id="f" novalidate><div><label for="nm">الاسم · Name <i>*</i></label><input id="nm" autocomplete="name" required></div>
+<div><label for="ph">رقم الهاتف · Phone <i>*</i></label><input id="ph" type="tel" autocomplete="tel" inputmode="tel" placeholder="9xxxxxxx" dir="ltr" required></div>
+<div class="full"><span class="lb">طريقة الاستلام · Delivery <i>*</i></span><div class="bt"><label><input type="radio" name="dl" id="dl-d" value="d" checked> توصيل · Delivery</label><label><input type="radio" name="dl" id="dl-p" value="p"> استلام من المحل · Pickup</label></div></div>
+<div class="full" id="ad-w"><label for="ad">عنوان التوصيل (الولاية، المنطقة، رقم المنزل أو موقع خرائط) · Address <i>*</i></label><input id="ad" autocomplete="street-address"></div>
+<div><label for="dt">التاريخ المفضّل للاستلام · Preferred date</label><input id="dt" type="date"></div>
+<div><span class="lb">طريقة الدفع · Payment <i>*</i></span><div class="bt"><label><input type="radio" name="pay" id="pay-b" value="b" checked> تحويل بنكي</label><label><input type="radio" name="pay" id="pay-c" value="c"> نقداً عند الاستلام</label></div></div>
+<div class="full"><label for="gf">رسالة إهداء على البطاقة (اختياري) · Gift message</label><input id="gf" maxlength="120" placeholder="مثال: عيدكم مبارك – من عائلة …"></div>
 <div class="full"><label for="nt">ملاحظات · Notes</label><textarea id="nt" rows="2"></textarea></div></form>
-<p class="note" data-k="note">الأسعار بالريال العُماني وتشمل التعبئة · Prices in OMR. يتم تأكيد الطلب والتوصيل عبر واتساب.</p></div>
+<p class="note" data-k="note">الأسعار بالريال العُماني وتشمل التعبئة · Prices in OMR. رسوم التوصيل (إن وجدت) ومواعيده تُؤكَّد عبر واتساب. الحقول المعلّمة بـ * مطلوبة.</p></div>
 <div class="sum"><div class="wrap"><div class="tot"><div id="cnt">لم تختر أي صنف بعد</div><b id="tot">0.000 ر.ع</b></div>
 <a class="wa" id="wa" href="https://wa.me/96879998616" aria-disabled="true">إرسال الطلب عبر واتساب</a></div></div>
 <p id="tst" role="status" hidden></p>
 <div id="inv" hidden><div class="iv"><div class="ih"><img src="logo.png" alt="الشرع" width="120"><div><b>الشرع – تمور فاخرة</b><br><span>Al Sharaa Premium Dates · منذ 1972</span><br><span dir="ltr">WhatsApp +968 7999 8616</span></div></div>
-<h2>فاتورة · Invoice</h2><div class="im"><div>رقم الفاتورة: <b id="iv-n" dir="ltr"></b></div><div>التاريخ: <b id="iv-d" dir="ltr"></b></div><div>العميل: <b id="iv-c"></b></div><div>الهاتف: <b id="iv-p" dir="ltr"></b></div><div class="w">العنوان: <b id="iv-a"></b></div></div>
+<h2>فاتورة · Invoice</h2><div class="im"><div>رقم الفاتورة: <b id="iv-n" dir="ltr"></b></div><div>التاريخ: <b id="iv-d" dir="ltr"></b></div><div>العميل: <b id="iv-c"></b></div><div>الهاتف: <b id="iv-p" dir="ltr"></b></div><div>الاستلام: <b id="iv-dl"></b></div><div>الدفع: <b id="iv-py"></b></div><div>التاريخ المفضّل: <b id="iv-dt" dir="ltr"></b></div><div class="w">العنوان: <b id="iv-a"></b></div></div>
 <table><thead><tr><th>#</th><th>الصنف</th><th>الكمية</th><th>سعر الوحدة</th><th>الإجمالي</th></tr></thead><tbody id="iv-r"></tbody><tfoot><tr><td colspan="4">الإجمالي المستحق · Amount Due</td><td id="iv-t"></td></tr></tfoot></table>
 <div id="iv-b" class="ib"></div><div id="iv-k" class="bk"></div>
 <p class="in">يرجى كتابة رقم الفاتورة في مرجع التحويل وإرسال صورة الإيصال عبر واتساب. شكراً لاختياركم تمور الشرع.</p>
 <div class="ia"><button type="button" id="iv-pdf">تحميل الفاتورة PDF</button><button type="button" id="iv-x" class="sec">إغلاق</button></div></div></div><div id="thx" role="dialog" aria-modal="true" aria-labelledby="thx-t" hidden><div class="tc"><img src="logo.png" alt="" width="110"><h2 id="thx-t" data-k="tx1">شكراً لكم، سيتم تجهيز طلبكم</h2>
 <p data-k="tx2">سيتواصل معكم فريق خدمة العملاء لتأكيد استلام الطلب وموعد التسليم، وسنرسل لكم الفاتورة وتفاصيل التحويل عبر واتساب.</p><p class="small">رقم الفاتورة: <b id="thx-n" dir="ltr"></b> · وصلت الفاتورة مع رسالتكم في واتساب، ويمكنكم تحميلها PDF من «عرض الفاتورة».</p>
 <p class="en" data-k="tx3">Thank you! Your order will be prepared. Our customer service team will contact you to confirm receipt and the delivery time.</p>
-<p class="small">تأكدوا من الضغط على «إرسال» داخل واتساب. لم يفتح واتساب؟ <a id="thx-a" href="https://wa.me/96879998616">اضغط هنا</a> أو انسخ الطلب وأرسله إلى <span dir="ltr">+968 7999 8616</span></p><button type="button" id="thx-i">عرض الفاتورة</button> <button type="button" id="thx-c" class="sec">نسخ الطلب</button> <button type="button" id="thx-x">تم</button></div></div>
+<p class="small">تأكدوا من الضغط على «إرسال» داخل واتساب. لم يفتح واتساب؟ <a id="thx-a" href="https://wa.me/96879998616">اضغط هنا</a> أو انسخ الطلب وأرسله إلى <span dir="ltr">+968 7999 8616</span></p><button type="button" id="thx-i">عرض الفاتورة</button> <button type="button" id="thx-c" class="sec">نسخ الطلب</button> <button type="button" id="thx-x">تم</button> <button type="button" id="thx-r" class="sec">طلب جديد</button></div></div>
 <footer><span data-k="ft">واتساب: <span dir="ltr">+968 7999 8616</span> · الشرع – تمور فاخرة · منذ 1972</span></footer>
 <script id="cfg" type="application/json">{}</script>
 <script>{
@@ -198,7 +204,9 @@ function upd(){let tot=0,c=0,lines=[],rows=[];const B=boxCalc();
  tot+=B.tot;c+=B.c;lines.push(...B.lines);$('tot').textContent=f3(tot)+' ر.ع';$('cnt').textContent=c?`${c} ${c===1?'صنف':'أصناف'} في طلبك · المجموع`:'لم تختر أي صنف بعد';
  const v=x=>$(x).value.trim();INV={rows,box:B.lines,tot,nm:v('nm'),ph:v('ph'),ad:v('ad'),nt:v('nt')};
  const bankTxt=(BANK.bank||BANK.iban||BANK.acc)?['','💳 تفاصيل الدفع بالتحويل البنكي:',BANK.bank&&`البنك: ${BANK.bank}`,BANK.name&&`اسم الحساب: ${BANK.name}`,BANK.acc&&`رقم الحساب: ${BANK.acc}`,BANK.iban&&`IBAN: ${BANK.iban}`,`مرجع التحويل: ${ON}`]:[];
- const msg=['السلام عليكم، أرغب بطلب من تمور الشرع:',`🧾 فاتورة رقم: ${ON}`,`التاريخ: ${new Date().toLocaleDateString('en-GB')}`,'',...lines,'',`المجموع: ${f3(tot)} ر.ع`,v('nm')&&`الاسم: ${v('nm')}`,v('ph')&&`الهاتف: ${v('ph')}`,v('ad')&&`العنوان: ${v('ad')}`,v('nt')&&`ملاحظات: ${v('nt')}`,...bankTxt].filter(x=>x!==''&&x!==false).join('\n');
+ const DL=$('dl-p').checked?'استلام من المحل':'توصيل',PAY=$('pay-c').checked?'نقداً عند الاستلام':'تحويل بنكي',DT=v('dt');
+ INV.dl=DL;INV.pay=PAY;INV.dt=DT;INV.gf=v('gf');
+ const msg=['السلام عليكم، أرغب بطلب من تمور الشرع:',`🧾 فاتورة رقم: ${ON}`,`التاريخ: ${new Date().toLocaleDateString('en-GB')}`,'','🛒 الطلب:',...lines,'',`💰 المجموع: ${f3(tot)} ر.ع`,'','👤 بيانات العميل:',v('nm')?`الاسم: ${v('nm')}`:null,v('ph')?`الهاتف: ${v('ph')}`:null,`الاستلام: ${DL}`,DL==='توصيل'&&v('ad')?`العنوان: ${v('ad')}`:null,DT?`التاريخ المفضّل: ${DT}`:null,`الدفع: ${PAY}`,v('gf')?`🎁 رسالة الإهداء: ${v('gf')}`:null,v('nt')?`ملاحظات: ${v('nt')}`:null,...(PAY==='تحويل بنكي'?bankTxt:[])].filter(x=>x!=null&&x!==false).join('\n');
  const a=$('wa');a.href=(DESK?'https://web.whatsapp.com/send?phone=96879998616&text=':'https://api.whatsapp.com/send?phone=96879998616&text=')+encodeURIComponent(msg);a.setAttribute('aria-disabled',c&&!B.warn?'false':'true');if(B.warn)$('cnt').textContent='أكمل محتوى البوكس (20 قطعة) أو أفرغه لإرسال الطلب'}
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const i=all.find(x=>x.id===b.dataset.i),el=$(i.id);el.value=Math.max(0,Math.round(((parseFloat(el.value)||0)+b.dataset.d*i.s)*10)/10);upd()});
 document.addEventListener('input',upd);document.addEventListener('change',upd);upd();
@@ -219,7 +227,7 @@ function apply(){renderBoxes(st.add);const h=okF(st.h)||D.h,b=okF(st.b)||D.b;R.s
 let cur=null;const O=()=>st.el[cur.dataset.k]??={};
 function pick(e){cur?.classList.remove('sel');cur=e;e.classList.add('sel');['fs','sm','lg','bd'].forEach(i=>$(i).disabled=false);$('fs').value=O().f||'';$('esel').textContent='محدد: '+e.textContent.trim().slice(0,30)}
 function edit(on){R.classList.toggle('editing',on);document.querySelectorAll('[data-k]').forEach(e=>e.contentEditable=on?'plaintext-only':'false');if(!on){cur?.classList.remove('sel');cur=null}}
-$('logo').addEventListener('dblclick',()=>edit(true));if(/edit/.test(location.hash))edit(true);
+if(location.hash==='#edit')edit(true);addEventListener('hashchange',()=>edit(location.hash==='#edit'));
 document.addEventListener('click',e=>{if(!R.classList.contains('editing'))return;const k=e.target.closest('[data-k]');if(k)pick(k)});
 document.addEventListener('input',e=>{const k=e.target.closest?.('[data-k]');if(k&&R.classList.contains('editing')){(st.el[k.dataset.k]??={}).t=k.textContent;save();upd()}});
 $('fh').onchange=e=>{st.h=e.target.value;save();apply()};$('fb').onchange=e=>{st.b=e.target.value;save();apply()};
@@ -231,13 +239,21 @@ $('cp').onclick=async()=>{const t=JSON.stringify(st);try{await navigator.clipboa
 document.addEventListener('click',e=>{const a=e.target.closest('button[data-add]');if(a){const k=a.dataset.add,n=$(k+'-na').value.trim();if(!n){$(k+'-na').focus();return}
  st.add??={};(st.add[k]??=[]).push(['x'+Date.now().toString(36),n,$(k+'-nc').value.trim(),$(k+'-ne').value.trim()]);save();renderBoxes(st.add);upd();return}
  const d=e.target.closest('button[data-del]');if(d){const k=d.dataset.bk;st.add[k]=(st.add[k]||[]).filter(x=>x[0]!==d.dataset.del);save();renderBoxes(st.add);upd()}});
-$('wa').addEventListener('click',e=>{if($('wa').getAttribute('aria-disabled')==='true'){e.preventDefault();const t=$('tst');t.textContent=$('cnt').textContent.includes('أكمل')?'أكمل محتوى البوكس (20 قطعة) أو أفرغه، ثم أرسل الطلب.':'اختر صنفاً واحداً على الأقل بالضغط على + ثم أرسل الطلب.';t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,3500);return}$('thx-a').href=$('wa').href;$('thx-n').textContent=ON;setTimeout(()=>{$('thx').hidden=false;$('thx-x').focus()},400)});
+const toast=m=>{const t=$('tst');t.textContent=m;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,3500)};
+const adW=()=>{$('ad-w').hidden=$('dl-p').checked};document.addEventListener('change',e=>{if(e.target.name==='dl')adW()});adW();
+{const d=new Date(),z=n=>String(n).padStart(2,'0');$('dt').min=d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())}
+function formErr(){const ph=$('ph').value.replace(/[\s\-+]/g,'').replace(/^00/,'').replace(/^968/,'');
+ if(!$('nm').value.trim())return['nm','اكتب اسمك لإرسال الطلب.'];if(!/^[279]\d{7}$/.test(ph))return['ph','اكتب رقم هاتف عُماني صحيحاً من 8 أرقام.'];
+ if($('dl-d').checked&&$('ad').value.trim().length<4)return['ad','اكتب عنوان التوصيل، أو اختر الاستلام من المحل.'];return null}
+$('wa').addEventListener('click',e=>{if($('wa').getAttribute('aria-disabled')!=='true'){const fe=formErr();if(fe){e.preventDefault();toast(fe[1]);$(fe[0]).focus();$(fe[0]).scrollIntoView({block:'center',behavior:'smooth'});return}}
+ if($('wa').getAttribute('aria-disabled')==='true'){e.preventDefault();const t=$('tst');t.textContent=$('cnt').textContent.includes('أكمل')?'أكمل محتوى البوكس (20 قطعة) أو أفرغه، ثم أرسل الطلب.':'اختر صنفاً واحداً على الأقل بالضغط على + ثم أرسل الطلب.';t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,3500);return}$('thx-a').href=$('wa').href;$('thx-n').textContent=ON;setTimeout(()=>{$('thx').hidden=false;$('thx-x').focus()},400)});
 $('thx-x').onclick=()=>{$('thx').hidden=true};$('thx-c').onclick=async()=>{const t=decodeURIComponent($('wa').href.split('text=')[1]||'');try{await navigator.clipboard.writeText(t);$('thx-c').textContent='تم النسخ ✓'}catch{$('thx-c').textContent='تعذّر النسخ'}};document.addEventListener('keydown',e=>{if(e.key==='Escape')$('thx').hidden=true});
-function showInv(){const I=INV;$('iv-n').textContent=ON;$('iv-d').textContent=new Date().toLocaleDateString('en-GB');$('iv-c').textContent=I.nm||'—';$('iv-p').textContent=I.ph||'—';$('iv-a').textContent=I.ad||'—';
+function showInv(){const I=INV;$('iv-n').textContent=ON;$('iv-d').textContent=new Date().toLocaleDateString('en-GB');$('iv-c').textContent=I.nm||'—';$('iv-p').textContent=I.ph||'—';$('iv-a').textContent=I.dl==='توصيل'?(I.ad||'—'):'استلام من المحل';$('iv-dl').textContent=I.dl||'—';$('iv-py').textContent=I.pay||'—';$('iv-dt').textContent=I.dt||'—';
  $('iv-r').innerHTML=I.rows.map((r,k)=>`<tr><td>${k+1}</td><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${f3(r[2])}</td><td>${f3(r[3])}</td></tr>`).join('');$('iv-t').textContent=f3(I.tot)+' ر.ع';
- $('iv-b').textContent=[...I.box,I.nt&&('ملاحظات: '+I.nt)].filter(Boolean).join('\n');
- const k=$('iv-k');k.innerHTML=(BANK.bank||BANK.iban||BANK.acc)?'<h3>تفاصيل التحويل البنكي · Bank Transfer</h3>'+[['البنك',BANK.bank],['اسم الحساب',BANK.name],['رقم الحساب',BANK.acc],['IBAN',BANK.iban],['مرجع التحويل',ON]].filter(x=>x[1]).map(x=>`<div>${x[0]}: <b dir="ltr">${esc(x[1])}</b></div>`).join(''):'';
+ $('iv-b').textContent=[...I.box,I.gf&&('🎁 رسالة الإهداء: '+I.gf),I.nt&&('ملاحظات: '+I.nt)].filter(Boolean).join('\n');
+ const k=$('iv-k');k.innerHTML=I.pay==='تحويل بنكي'&&(BANK.bank||BANK.iban||BANK.acc)?'<h3>تفاصيل التحويل البنكي · Bank Transfer</h3>'+[['البنك',BANK.bank],['اسم الحساب',BANK.name],['رقم الحساب',BANK.acc],['IBAN',BANK.iban],['مرجع التحويل',ON]].filter(x=>x[1]).map(x=>`<div>${x[0]}: <b dir="ltr">${esc(x[1])}</b></div>`).join(''):'';
  $('inv').hidden=false;$('iv-pdf').focus()}
+$('thx-r').onclick=()=>{document.querySelectorAll('#list input,#boxes .vl input').forEach(x=>x.value=0);['nm','ph','ad','dt','gf','nt'].forEach(i=>$(i).value='');$('thx').hidden=true;upd();scrollTo({top:0,behavior:'smooth'})};
 $('thx-i').onclick=()=>{$('thx').hidden=true;showInv()};$('iv-x').onclick=()=>{$('inv').hidden=true};
 $('iv-pdf').onclick=()=>{try{window.print()}catch{}};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('inv').hidden=true});
