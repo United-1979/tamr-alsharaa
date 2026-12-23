@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>متابعة الطلبات – تمور الشرع</title>
+<style>
+@font-face{font-family:Thmanyah;src:url(f/thm-b.woff2) format('woff2');font-weight:700}
+@font-face{font-family:Thmanyah;src:url(f/thm-r.woff2) format('woff2');font-weight:400}
+@font-face{font-family:Cairo;src:url(f/cairo-ar-r.woff2) format('woff2');font-weight:400}
+@font-face{font-family:Cairo;src:url(f/cairo-ar-b.woff2) format('woff2');font-weight:700}
+@font-face{font-family:Cairo;src:url(f/cairo-la-r.woff2) format('woff2');font-weight:400;unicode-range:U+0000-00FF}
+@font-face{font-family:Cairo;src:url(f/cairo-la-b.woff2) format('woff2');font-weight:700;unicode-range:U+0000-00FF}
+:root{--bg:#fbf6ee;--card:#fff;--ink:#2b1a1d;--mut:#7a6360;--mar:#5c1622;--gold:#b8893b;--line:#ecdcc4;--wa:#1f8f4e;
+ --s1:5px;--s2:8px;--s3:13px;--s4:21px;--s5:34px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Cairo,system-ui,sans-serif}
+h1,h2,h3{font-family:Thmanyah,Cairo,serif;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px 12px}
+button.pri{background:var(--mar);color:#fff;border-color:var(--mar)}
+button.wa{background:var(--wa);color:#fff;border-color:var(--wa)}
+.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px 12px}
+.btn.wa{background:var(--wa);color:#fff;border-color:var(--wa)}
+header{background:var(--mar);color:#fff;padding:var(--s3) var(--s4);display:flex;align-items:center;gap:var(--s3)}
+header img{height:46px}
+header .t{flex:1}
+header small{color:#e8cfa0}
+main{max-width:1100px;margin:auto;padding:var(--s4) var(--s3)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:var(--s3) var(--s4);margin-bottom:var(--s3)}
+textarea{width:100%;min-height:70px;border:1px solid var(--line);border-radius:10px;padding:var(--s2);background:#fff}
+.row{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:var(--s2);margin-bottom:var(--s3)}
+.st{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:var(--s2) var(--s3);cursor:pointer;text-align:start}
+.st b{display:block;font-size:22px;font-family:Thmanyah,Cairo}
+.st.on{outline:2px solid var(--gold)}
+.st i{font-style:normal;font-size:13px;color:var(--mut)}
+.tools{display:flex;flex-wrap:wrap;gap:var(--s2);margin-bottom:var(--s3)}
+.tools input{flex:1;min-width:180px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:#fff}
+.tools select{border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:#fff}
+.o{background:var(--card);border:1px solid var(--line);border-inline-start:6px solid var(--c,#999);border-radius:14px;padding:var(--s3);margin-bottom:var(--s2)}
+.o .h{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;justify-content:space-between}
+.o .n{font-weight:700;direction:ltr;unicode-bidi:isolate}
+.o .meta{color:var(--mut);font-size:13.5px}
+.chip{display:inline-block;border-radius:99px;padding:1px 10px;font-size:13px;font-weight:700;background:var(--c);color:#fff}
+.paid{background:#e7f4ea;color:#1f6b3a;border-radius:99px;padding:1px 10px;font-size:13px}
+.unpaid{background:#fbeaea;color:#8a1c1c;border-radius:99px;padding:1px 10px;font-size:13px}
+table{width:100%;border-collapse:collapse;margin:var(--s2) 0;font-size:14px}
+td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:start}
+.steps{display:flex;gap:4px;margin:var(--s2) 0;flex-wrap:wrap}
+.steps button{flex:1;min-width:92px;font-size:13px;padding:5px 6px}
+.steps button.cur{background:var(--c);color:#fff;border-color:var(--c)}
+details summary{cursor:pointer;color:var(--mar);font-weight:700}
+.ex{white-space:pre-line;font-size:13.5px;color:var(--mut)}
+.empty{text-align:center;color:var(--mut);padding:var(--s5)}
+#tst{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:8px 16px;border-radius:10px;opacity:0;transition:.3s;pointer-events:none;z-index:9}
+#tst.on{opacity:1}
+.nt{width:100%;border:1px solid var(--line);border-radius:8px;padding:4px 8px;background:#fffdf8}
+/* customer tracking view */
+#trk{max-width:520px;margin:var(--s5) auto;padding:0 var(--s3)}
+.tl{list-style:none;padding:0;margin:var(--s4) 0}
+.tl li{display:flex;gap:var(--s3);align-items:center;padding:var(--s2) 0;color:#b9aaa4}
+.tl li .d{width:30px;height:30px;border-radius:50%;border:2px solid #d9cbbd;display:grid;place-items:center;flex:none;font-size:15px}
+.tl li.done{color:var(--ink)}
+.tl li.done .d{background:var(--mar);border-color:var(--mar);color:#fff}
+.tl li.now{font-weight:700;color:var(--ink)}
+.tl li.now .d{background:var(--gold);border-color:var(--gold);color:#fff;box-shadow:0 0 0 5px #b8893b33}
+@media print{header,.tools,.stats,#add,.steps,.act,details{display:none!important}.o{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><img src="logo.png" alt="الشرع"><div class="t"><h1 id="ttl">متابعة الطلبات</h1><small>الشرع – تمور فاخرة · Al Sharaa Premium Dates</small></div><a class="btn" href="./" style="color:#fff;background:transparent;border-color:#ffffff55">صفحة الطلب ↗</a></header>
+
+<main id="adm">
+ <section class="card" id="add">
+  <h3>إضافة طلب</h3>
+  <p class="meta" style="margin:4px 0 8px">الصق هنا رسالة الطلب كاملة كما وصلتك على واتساب، أو رابط الفاتورة فقط، ثم اضغط «إضافة». يمكنك لصق عدة رسائل مرة واحدة.</p>
+  <textarea id="paste" placeholder="الصق رسالة الطلب أو رابط الفاتورة هنا…"></textarea>
+  <div class="row" style="margin-top:8px"><button class="pri" id="addb">إضافة الطلب</button><button id="pasteb">لصق من الحافظة</button></div>
+ </section>
+
+ <div class="stats" id="stats"></div>
+
+ <div class="tools">
+  <input id="q" type="search" placeholder="بحث بالاسم أو الهاتف أو رقم الطلب…">
+  <select id="srt"><option value="new">الأحدث أولاً</option><option value="old">الأقدم أولاً</option><option value="due">حسب موعد التسليم</option></select>
+  <button id="csv">تصدير Excel (CSV)</button>
+  <button id="bk">نسخة احتياطية</button>
+  <label class="btn" style="cursor:pointer">استعادة<input type="file" id="rs" accept=".json" hidden></label>
+  <button onclick="print()">طباعة</button>
+ </div>
+
+ <div id="list"></div>
+ <p class="meta" style="text-align:center">الطلبات محفوظة في هذا المتصفح على هذا الجهاز فقط. خذ «نسخة احتياطية» بانتظام، واستخدم «استعادة» لنقلها إلى جهاز آخر.</p>
+</main>
+
+<section id="trk" hidden></section>
+<div id="tst"></div>
+
+<script>
+const SITE='https://united-1979.github.io/tamr-alsharaa/';
+const SHOP_WA='96879998616';
+/* catalogue — keep in sync with index.html */
+const G=[{t:'تمر مجدول محشو بالمكسرات ومغطّس بالشوكولا',e:'Medjool Dates Stuffed with Nuts & Chocolate-Coated',k:'m',img:'g-m.jpg',items:[
+ {id:'m1',n:'كيلو بدون تعبئة',e:'Per Kilo (Unpacked)',p:12.8,u:'كغ',s:.5},
+ {id:'m2',n:'بوكس كلاسيك · 550 غرام',e:'Classic Box · 550 g',p:7.5,u:'بوكس',s:1},
+ {id:'m3',n:'بوكس فاخر · 550 غرام',e:'Luxury Box · 550 g',p:8.5,u:'بوكس',s:1}]},
+{t:'تمر خلاص سلطاني محشو بالمكسرات',e:'Sultani Khalas Dates Stuffed with Nuts',k:'k',img:'',items:[
+ {id:'k1',n:'كيلو بدون تعبئة',e:'Per Kilo (Unpacked)',p:8.5,u:'كغ',s:.5},
+ {id:'k2',n:'بوكس كلاسيك · 380 غرام',e:'Classic Box · 380 g',p:3.9,u:'بوكس',s:1},
+ {id:'k3',n:'بوكس فاخر · 380 غرام',e:'Luxury Box · 380 g',p:4.9,u:'بوكس',s:1}]}];
+const BX=[{k:'bm',t:'بوكس تمر مجدول محشو ومغطّس بالشوكولا',e:'Medjool Dates Stuffed & Chocolate-Coated · Custom Box',sz:'550 غرام',link:['m2','m3'],v:[
+['ma','محشو بالفول السوداني','مغطّس بالشوكولاتة الداكنة ومزيّن بلمسات ذهبية','Peanut-Stuffed · Dark Chocolate & Golden Touches'],
+['mb','محشو بالفول السوداني والمكسرات','مغطّس بالشوكولاتة البيضاء ومزيّن بالورد','Peanut & Nut-Stuffed · White Chocolate & Rose Petals'],
+['mc','محشو بجوز الهند والمكسرات','مغطّس بالشوكولاتة الداكنة','Coconut & Nut-Stuffed · Dark Chocolate'],
+['md','محشو بجوز الهند والمكسرات','مغطّس بالشوكولاتة البيضاء','Coconut & Nut-Stuffed · White Chocolate'],
+['me','محشو بجوز الهند والمكسرات','مغطّس بالشوكولاتة البيضاء ومزيّن باللوز','Coconut & Nut-Stuffed · White Chocolate & Almonds'],
+['mf','محشو بالبندق والمكسرات','مغطّس بالشوكولاتة البيضاء ومزيّن بجوز الهند','Hazelnut & Nut-Stuffed · White Chocolate & Coconut'],
+['mg','محشو بالبندق والمكسرات','مغطّس بالشوكولاتة الداكنة ومغطّى بالكاكاو','Hazelnut & Nut-Stuffed · Dark Chocolate & Cocoa'],
+['mh','محشو بالفستق والمكسرات','مغطّس بالشوكولاتة البيضاء ومزيّن بجوز البيكان','Pistachio & Nut-Stuffed · White Chocolate & Pecans'],
+['mi','محشو بالفستق والمكسرات','مغطّس بالشوكولاتة الداكنة ومزيّن باللوتس','Pistachio & Nut-Stuffed · Dark Chocolate & Lotus']]},
+{k:'bk',t:'بوكس تمر خلاص سلطاني محشو بالمكسرات',e:'Sultani Khalas Dates Stuffed with Nuts · Custom Box',sz:'380 غرام',link:['k2','k3'],v:[
+['ka','محشو بالكاجو','','Cashew-Stuffed'],['kb','محشو باللوز','','Almond-Stuffed'],['kc','محشو بجوز البيكان','','Pecan-Stuffed'],['kd','محشو بالفستق','','Pistachio-Stuffed'],['ke','محشو بالبندق','','Hazelnut-Stuffed']]}];
+BX.forEach(b=>b.v0=b.v);
+const DICT=[...new Set([...BX.map(b=>b.t),...BX.flatMap(b=>b.v0.flatMap(v=>[v[1],v[2]]).filter(Boolean)),'تشكيلة متنوعة حسب اختيار المحل','لكل بوكس من','▫ محتوى ',' حبة │ ','     ◦ ','كلاسيك','فاخر','بوكس ','محشو ب','مغطّس بالشوكولاتة ','ومزيّن ','والمكسرات','الداكنة','البيضاء'])],DORD=DICT.map((w,k)=>[w,String.fromCharCode(0xE000+k)]).sort((x,y)=>y[0].length-x[0].length);
+const dIn=t=>DORD.reduce((a,[w,c])=>a.split(w).join(c),t),dOut=t=>t.replace(/[\uE000-\uE0FF]/g,c=>DICT[c.charCodeAt(0)-0xE000]??c);
+const zDec=async t=>{if(t[0]!=='z')return b64d(t);const b=atob(t.slice(1).replace(/-/g,'+').replace(/_/g,'/')),u=Uint8Array.from(b,c=>c.charCodeAt(0));return JSON.parse(dOut(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text()))};
+const zEnc=async o=>{const st=new Blob([dIn(JSON.stringify(o))]).stream().pipeThrough(new CompressionStream('deflate-raw')),u=new Uint8Array(await new Response(st).arrayBuffer());let b='';u.forEach(x=>b+=String.fromCharCode(x));return 'z'+btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const ALL=G.flatMap(g=>g.items.map(i=>({...i,g})));
+
+const ST=[
+ {k:'new',t:'جديد',c:'#6b7280',i:'🆕',m:'استلمنا طلبكم وسنتواصل معكم لتأكيده.'},
+ {k:'conf',t:'مؤكَّد',c:'#2563eb',i:'✔',m:'تم تأكيد طلبكم.'},
+ {k:'prep',t:'قيد التجهيز',c:'#b8893b',i:'⏳',m:'طلبكم قيد التجهيز الآن.'},
+ {k:'ready',t:'جاهز',c:'#7c3aed',i:'📦',m:'طلبكم جاهز.'},
+ {k:'out',t:'خرج للتوصيل',c:'#0e7490',i:'🚚',m:'طلبكم في الطريق إليكم.'},
+ {k:'done',t:'تم التسليم',c:'#1f8f4e',i:'✅',m:'تم تسليم طلبكم، نتمنى أن ينال إعجابكم.'},
+ {k:'cancel',t:'ملغي',c:'#b91c1c',i:'✖',m:'تم إلغاء طلبكم.'}
+];
+const SK=Object.fromEntries(ST.map(s=>[s.k,s]));
+const $=id=>document.getElementById(id);
+const f3=n=>(+n||0).toFixed(3);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const b64e=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const b64d=t=>JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g,'+').replace(/_/g,'/')))));
+const now=()=>new Date().toLocaleString('en-GB',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+function toast(t){const e=$('tst');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
+const KEY='shar3-orders';
+let O=[];try{O=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){O=[]}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(O))}catch(e){toast('تعذّر الحفظ على هذا الجهاز')}};
+let FIL='all';
+
+/* status flow depends on delivery type */
+const flow=o=>['new','conf','prep',o.dl==='توصيل'?'out':'ready','done'];
+const S=v=>String(v??'');
+function clean(d){const r=Array.isArray(d.i)?d.i.map(([id,q,p])=>{const it=ALL.find(x=>x.id===id);if(!it)return null;q=+q||0;p=+p||it.p;return[it.g.t+' – '+it.n,q+' '+it.u,p,q*p]}).filter(Boolean):(Array.isArray(d.r)?d.r:[]).map(r=>[S(r[0]),S(r[1]),+r[2]||0,+r[3]||0]);
+ if('l' in d)d.dl=d.l?'استلام من المحل':'توصيل';if('p' in d)d.pay=d.p?'نقداً عند الاستلام':'تحويل بنكي';
+ return{n:S(d.n),d:S(d.d),r,b:(Array.isArray(d.b)?d.b:[]).map(S),t:+d.t||0,nm:S(d.nm),ph:S(d.ph),ad:S(d.ad),dl:S(d.dl),pay:S(d.pay),dt:S(d.dt),gf:S(d.gf),nt:S(d.nt)}}
+
+async function addFrom(text){
+ const ms=[...text.matchAll(/#inv=([A-Za-z0-9_-]+)/g)];
+ if(!ms.length){toast('لم أجد رابط فاتورة في النص. تأكد أنك لصقت رسالة الطلب كاملة.');return}
+ let a=0,d=0;
+ for(const m of ms){try{const x=clean(await zDec(m[1]));if(!x.n)continue;if(O.some(o=>o.n===x.n)){d++;continue}
+  const no={...x,inv:m[1],s:'new',paid:false,memo:'',added:Date.now(),h:[['new',now()]]};await mkTk(no);O.unshift(no);a++}catch(e){}}
+ save();render();$('paste').value='';
+ toast(a?`أُضيف ${a} طلب${d?` (و${d} موجود مسبقاً)`:''}`:(d?'هذا الطلب موجود مسبقاً':'تعذّرت قراءة الرابط'));
+}
+$('addb').onclick=()=>addFrom($('paste').value);
+$('pasteb').onclick=async()=>{try{const t=await navigator.clipboard.readText();$('paste').value=t;addFrom(t)}catch(e){toast('اسمح بالوصول للحافظة أو الصق يدوياً (Ctrl+V)')}};
+
+async function setS(n,k){const o=O.find(o=>o.n===n);if(!o||o.s===k)return;o.s=k;o.h.push([k,now()]);await mkTk(o);save();render();toast('الحالة: '+SK[k].t+' · أرسلها للعميل من زر واتساب')}
+function waNum(ph){let p=S(ph).replace(/\D/g,'');if(p.startsWith('00'))p=p.slice(2);if(p.length===8)p='968'+p;return p}
+const tkData=o=>({n:o.n,s:o.s,nm:o.nm.split(' ')[0],l:o.dl==='توصيل'?0:1,h:o.h.map(h=>[h[0],h[1].replace(/\/\d{4},/,'')]),t:o.t});
+async function mkTk(o){try{o.tk=await zEnc(tkData(o))}catch(e){o.tk=b64e(tkData(o))}}
+function trackUrl(o){return SITE+'orders.html#t='+(o.tk||b64e(tkData(o)))}
+function custMsg(o){const s=SK[o.s];return[`*تمور الشرع* 🌴`,`مرحباً ${o.nm}،`,`طلبكم رقم *${o.n}*`,`الحالة: *${s.i} ${s.t}*`,s.m,'',`تابع حالة طلبكم: ${trackUrl(o)}`,`الفاتورة: ${SITE}#inv=${o.inv}`,'','للاستفسار: +968 7999 8616'].join('\n')}
+function waLink(o){const desk=!matchMedia('(pointer:coarse)').matches&&!/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);return(desk?'https://web.whatsapp.com/send':'https://api.whatsapp.com/send')+'?phone='+waNum(o.ph)+'&text='+encodeURIComponent(custMsg(o))}
+
+function render(){
+ const cnt=k=>O.filter(o=>o.s===k).length,act=O.filter(o=>!['done','cancel'].includes(o.s));
+ const sales=O.filter(o=>o.s!=='cancel').reduce((a,o)=>a+o.t,0),unp=O.filter(o=>o.s!=='cancel'&&!o.paid).reduce((a,o)=>a+o.t,0);
+ $('stats').innerHTML=`<button class="st ${FIL==='all'?'on':''}" data-f="all"><b>${O.length}</b><i>كل الطلبات</i></button><button class="st ${FIL==='act'?'on':''}" data-f="act"><b>${act.length}</b><i>قيد العمل</i></button>`+
+  ST.map(s=>`<button class="st ${FIL===s.k?'on':''}" data-f="${s.k}" style="border-top:4px solid ${s.c}"><b>${cnt(s.k)}</b><i>${s.i} ${s.t}</i></button>`).join('')+
+  `<div class="st" style="cursor:default"><b>${f3(sales)}</b><i>إجمالي المبيعات ر.ع</i></div><button class="st ${FIL==='unp'?'on':''}" data-f="unp"><b>${f3(unp)}</b><i>غير مدفوع ر.ع</i></button>`;
+ $('stats').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{FIL=b.dataset.f;render()});
+ const q=$('q').value.trim().toLowerCase();
+ let L=O.filter(o=>FIL==='all'||(FIL==='act'?!['done','cancel'].includes(o.s):FIL==='unp'?(o.s!=='cancel'&&!o.paid):o.s===FIL))
+  .filter(o=>!q||[o.n,o.nm,o.ph,o.ad].join(' ').toLowerCase().includes(q));
+ const srt=$('srt').value;L=[...L].sort((a,b)=>srt==='old'?a.added-b.added:srt==='due'?(a.dt||'9').localeCompare(b.dt||'9'):b.added-a.added);
+ if(!L.length){$('list').innerHTML=`<div class="empty">${O.length?'لا توجد طلبات بهذا الفلتر.':'لا توجد طلبات بعد. الصق رسالة أول طلب في الأعلى.'}</div>`;return}
+ $('list').innerHTML=L.map(o=>{const s=SK[o.s],fl=flow(o);return`<article class="o" style="--c:${s.c}" data-n="${esc(o.n)}">
+  <div class="h"><div><span class="n">${esc(o.n)}</span> · <b>${esc(o.nm)}</b> · <span dir="ltr">${esc(o.ph)}</span></div>
+   <div class="row"><span class="chip">${s.i} ${s.t}</span><span class="${o.paid?'paid':'unpaid'}">${o.paid?'مدفوع':'غير مدفوع'}</span><b>${f3(o.t)} ر.ع</b></div></div>
+  <div class="meta">${esc(o.d)} · ${esc(o.dl)}${o.dl==='توصيل'&&o.ad?' – '+esc(o.ad):''} · الدفع: ${esc(o.pay)}${o.dt?' · <b style="color:var(--mar)">التسليم: '+esc(o.dt)+'</b>':''}</div>
+  <div class="steps">${fl.map(k=>`<button data-s="${k}" class="${o.s===k?'cur':''}" style="--c:${SK[k].c}">${SK[k].i} ${SK[k].t}</button>`).join('')}</div>
+  <details><summary>تفاصيل الطلب (${o.r.length} صنف)</summary>
+   <table><tr><th>الصنف</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th></tr>${o.r.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${f3(r[2])}</td><td>${f3(r[3])}</td></tr>`).join('')}</table>
+   ${o.b.length?`<div class="ex">${o.b.map(esc).join('\n')}</div>`:''}${o.gf?`<div class="ex">🎁 ${esc(o.gf)}</div>`:''}${o.nt?`<div class="ex">📝 ${esc(o.nt)}</div>`:''}
+   <div class="ex" style="margin-top:6px">السجل: ${o.h.map(h=>SK[h[0]].t+' ('+h[1]+')').join(' ← ')}</div>
+  </details>
+  <div class="row act" style="margin-top:8px">
+   <a class="btn wa" href="${waLink(o)}">💬 إرسال الحالة للعميل</a>
+   <a class="btn" href="${SITE}#inv=${o.inv}">📄 الفاتورة</a>
+   <button data-a="paid">${o.paid?'↺ إلغاء الدفع':'💰 تم الدفع'}</button>
+   ${o.s!=='cancel'?'<button data-a="cancel">✖ إلغاء الطلب</button>':'<button data-a="restore">↺ استرجاع</button>'}
+   <button data-a="copy">🔗 نسخ رابط التتبع</button>
+   <button data-a="del">🗑 حذف</button>
+  </div>
+  <input class="nt" data-a="memo" placeholder="ملاحظة داخلية (لا تظهر للعميل)…" value="${esc(o.memo)}" style="margin-top:6px">
+ </article>`}).join('');
+}
+$('list').addEventListener('click',e=>{const el=e.target.closest('button');if(!el)return;const art=el.closest('.o'),n=art.dataset.n,o=O.find(o=>o.n===n);if(!o)return;
+ if(el.dataset.s)return setS(n,el.dataset.s);
+ const a=el.dataset.a;
+ if(a==='paid'){o.paid=!o.paid;save();render()}
+ else if(a==='cancel')setS(n,'cancel');
+ else if(a==='restore')setS(n,'new');
+ else if(a==='copy'){navigator.clipboard?.writeText(trackUrl(o)).then(()=>toast('نُسخ رابط التتبع'),()=>prompt('رابط التتبع',trackUrl(o)))}
+ else if(a==='del'){if(el.dataset.arm){O=O.filter(x=>x.n!==n);save();render();toast('حُذف الطلب')}else{el.dataset.arm=1;el.textContent='اضغط مرة أخرى للتأكيد';setTimeout(()=>{if(el.isConnected){delete el.dataset.arm;el.textContent='🗑 حذف'}},3000)}}
+});
+$('list').addEventListener('change',e=>{if(e.target.dataset.a==='memo'){const o=O.find(o=>o.n===e.target.closest('.o').dataset.n);if(o){o.memo=e.target.value;save();toast('حُفظت الملاحظة')}}});
+$('q').oninput=render;$('srt').onchange=render;
+function dl(name,data,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;document.body.append(a);a.click();a.remove()}
+$('bk').onclick=()=>dl('طلبات-الشرع-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(O,null,1),'application/json');
+$('rs').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const arr=JSON.parse(await f.text());if(!Array.isArray(arr))throw 0;let a=0;arr.forEach(x=>{if(x&&x.n&&!O.some(o=>o.n===x.n)){O.push({...clean(x),tk:S(x.tk),inv:S(x.inv),s:SK[x.s]?x.s:'new',paid:!!x.paid,memo:S(x.memo),added:+x.added||Date.now(),h:Array.isArray(x.h)?x.h.filter(h=>SK[h[0]]).map(h=>[h[0],S(h[1])]):[['new',now()]]});a++}});save();render();toast('استُعيد '+a+' طلب')}catch(err){toast('ملف غير صالح')}e.target.value=''};
+$('csv').onclick=()=>{const H=['رقم الطلب','التاريخ','العميل','الهاتف','الاستلام','العنوان','موعد التسليم','الدفع','مدفوع','الحالة','الإجمالي','الأصناف','ملاحظة'];
+ const rows=O.map(o=>[o.n,o.d,o.nm,o.ph,o.dl,o.ad,o.dt,o.pay,o.paid?'نعم':'لا',SK[o.s].t,f3(o.t),o.r.map(r=>r[0]+' × '+r[1]).join(' | '),o.memo]);
+ dl('طلبات-الشرع.csv','\ufeff'+[H,...rows].map(r=>r.map(c=>'"'+S(c).replace(/"/g,'""')+'"').join(',')).join('\r\n'),'text/csv')};
+
+/* customer tracking view */
+function showTrack(d){
+ $('adm').hidden=true;$('ttl').textContent='تتبع طلبك';document.title='تتبع طلبك – تمور الشرع';
+ const s=SK[d.s]?d.s:'new',dl=S(d.dl),hist=Array.isArray(d.h)?d.h:[];
+ const when=k=>{const h=hist.filter(h=>h[0]===k).pop();return h?S(h[1]):''};
+ let body;
+ if(s==='cancel')body=`<p class="chip" style="--c:#b91c1c;font-size:16px">✖ تم إلغاء الطلب</p><p>للاستفسار تواصل مع خدمة العملاء.</p>`;
+ else{const fl=['new','conf','prep',dl==='توصيل'?'out':'ready','done'],ix=fl.indexOf(s);
+  body=`<ol class="tl">${fl.map((k,i)=>`<li class="${i<ix||(i===ix&&k==='done')?'done':i===ix?'now':''}"><span class="d">${i<ix||(k==='done'&&i===ix)?'✓':SK[k].i}</span><div>${SK[k].t}${when(k)?`<div class="meta">${esc(when(k))}</div>`:''}</div></li>`).join('')}</ol><p><b>${esc(SK[s].m)}</b></p>`}
+ $('trk').innerHTML=`<div class="card"><p class="meta">مرحباً ${esc(d.nm)}</p><h2>طلب رقم <span dir="ltr">${esc(d.n)}</span></h2>${d.t?`<p class="meta">الإجمالي: ${f3(d.t)} ر.ع</p>`:''}${body}
+  <p class="meta">يتم تحديث هذه الصفحة برابط جديد يصلكم على واتساب عند تغيّر حالة الطلب.</p>
+  <a class="btn wa" href="https://api.whatsapp.com/send?phone=${SHOP_WA}&text=${encodeURIComponent('استفسار عن طلبي رقم '+S(d.n))}">💬 تواصل مع خدمة العملاء</a></div>`;
+ $('trk').hidden=false;
+}
+if(location.hash.startsWith('#t=')){zDec(location.hash.slice(3)).then(d=>{if('l' in d)d.dl=d.l?'استلام':'توصيل';showTrack(d)}).catch(()=>render())}else render();
+</script>
+</body>
+</html>
