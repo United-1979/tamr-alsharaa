@@ -109,7 +109,7 @@ details summary{cursor:pointer;color:var(--mar);font-weight:700}
 
 <script>
 const SITE='https://united-1979.github.io/tamr-alsharaa/';
-const SHOP_WA='96879998616';
+const SHOP_WA='96877788807';
 /* catalogue — keep in sync with index.html */
 const G=[{t:'تمر مجدول محشو بالمكسرات ومغطّس بالشوكولا',e:'Medjool Dates Stuffed with Nuts & Chocolate-Coated',k:'m',img:'g-m.jpg',items:[
  {id:'m1',n:'كيلو بدون تعبئة',e:'Per Kilo (Unpacked)',p:12.8,u:'كغ',s:.5},
@@ -120,19 +120,30 @@ const G=[{t:'تمر مجدول محشو بالمكسرات ومغطّس بالش
  {id:'k2',n:'بوكس كلاسيك · 380 غرام',e:'Classic Box · 380 g',p:3.9,u:'بوكس',s:1},
  {id:'k3',n:'بوكس فاخر · 380 غرام',e:'Luxury Box · 380 g',p:4.9,u:'بوكس',s:1}]}];
 const BX=[{k:'bm',t:'بوكس تمر مجدول محشو ومغطّس بالشوكولا',e:'Medjool Dates Stuffed & Chocolate-Coated · Custom Box',sz:'550 غرام',link:['m2','m3'],v:[
-['ma','محشو بالفول السوداني','مغطّس بالشوكولاتة الداكنة ومزيّن بلمسات ذهبية','Peanut-Stuffed · Dark Chocolate & Golden Touches'],
-['mb','محشو بالفول السوداني والمكسرات','مغطّس بالشوكولاتة البيضاء ومزيّن بالورد','Peanut & Nut-Stuffed · White Chocolate & Rose Petals'],
-['mc','محشو بجوز الهند والمكسرات','مغطّس بالشوكولاتة الداكنة','Coconut & Nut-Stuffed · Dark Chocolate'],
-['md','محشو بجوز الهند والمكسرات','مغطّس بالشوكولاتة البيضاء','Coconut & Nut-Stuffed · White Chocolate'],
-['me','محشو بجوز الهند والمكسرات','مغطّس بالشوكولاتة البيضاء ومزيّن باللوز','Coconut & Nut-Stuffed · White Chocolate & Almonds'],
-['mf','محشو بالبندق والمكسرات','مغطّس بالشوكولاتة البيضاء ومزيّن بجوز الهند','Hazelnut & Nut-Stuffed · White Chocolate & Coconut'],
-['mg','محشو بالبندق والمكسرات','مغطّس بالشوكولاتة الداكنة ومغطّى بالكاكاو','Hazelnut & Nut-Stuffed · Dark Chocolate & Cocoa'],
-['mh','محشو بالفستق والمكسرات','مغطّس بالشوكولاتة البيضاء ومزيّن بجوز البيكان','Pistachio & Nut-Stuffed · White Chocolate & Pecans'],
-['mi','محشو بالفستق والمكسرات','مغطّس بالشوكولاتة الداكنة ومزيّن باللوتس','Pistachio & Nut-Stuffed · Dark Chocolate & Lotus']]},
+['mw1','زبدة فول سوداني ومكسرات','مغطّس بالشوكولاتة البيضاء · مزيّن بالورد','White chocolate · Peanut butter & nuts with rose petals'],
+['mw2','زبدة فول سوداني ومكسرات','مغطّس بالشوكولاتة البيضاء · مزيّن بلمسات ذهبية','White chocolate · Peanut butter & nuts with golden touches'],
+['mw3','زبدة بندق ومكسرات','مغطّس بالشوكولاتة البيضاء · مزيّن بجوز الهند','White chocolate · Hazelnut butter & nuts with coconut'],
+['mw4','زبدة بندق ومكسرات','مغطّس بالشوكولاتة البيضاء · مزيّن بالكاكاو','White chocolate · Hazelnut butter & nuts with cocoa'],
+['mw5','جوز هند ومكسرات','مغطّس بالشوكولاتة البيضاء','White chocolate · Coconut & nuts'],
+['mw6','جوز هند ومكسرات','مغطّس بالشوكولاتة البيضاء · مزيّن باللوز','White chocolate · Coconut & nuts with almonds'],
+['mw7','زبدة فستق ومكسرات','مغطّس بالشوكولاتة البيضاء · مزيّن بالورد','White chocolate · Pistachio butter & nuts with rose petals'],
+['mw8','زبدة فستق ومكسرات','مغطّس بالشوكولاتة البيضاء · مزيّن بجوز البيكان','White chocolate · Pistachio butter & nuts with pecans'],
+['mw9','زبدة فستق ومكسرات','مغطّس بالشوكولاتة البيضاء · مزيّن باللوتس','White chocolate · Pistachio butter & nuts with Lotus'],
+['md1','زبدة فول سوداني ومكسرات','مغطّس بالشوكولاتة الداكنة · مزيّن بالورد','Dark chocolate · Peanut butter & nuts with rose petals'],
+['md2','زبدة فول سوداني ومكسرات','مغطّس بالشوكولاتة الداكنة · مزيّن بلمسات ذهبية','Dark chocolate · Peanut butter & nuts with golden touches'],
+['md3','زبدة بندق ومكسرات','مغطّس بالشوكولاتة الداكنة · مزيّن بجوز الهند','Dark chocolate · Hazelnut butter & nuts with coconut'],
+['md4','زبدة بندق ومكسرات','مغطّس بالشوكولاتة الداكنة · مزيّن بالكاكاو','Dark chocolate · Hazelnut butter & nuts with cocoa'],
+['md5','جوز هند ومكسرات','مغطّس بالشوكولاتة الداكنة','Dark chocolate · Coconut & nuts'],
+['md6','جوز هند ومكسرات','مغطّس بالشوكولاتة الداكنة · مزيّن باللوز','Dark chocolate · Coconut & nuts with almonds'],
+['md7','زبدة فستق ومكسرات','مغطّس بالشوكولاتة الداكنة · مزيّن بالورد','Dark chocolate · Pistachio butter & nuts with rose petals'],
+['md8','زبدة فستق ومكسرات','مغطّس بالشوكولاتة الداكنة · مزيّن بجوز البيكان','Dark chocolate · Pistachio butter & nuts with pecans'],
+['md9','زبدة فستق ومكسرات','مغطّس بالشوكولاتة الداكنة · مزيّن باللوتس','Dark chocolate · Pistachio butter & nuts with Lotus']]},
 {k:'bk',t:'بوكس تمر خلاص سلطاني محشو بالمكسرات',e:'Sultani Khalas Dates Stuffed with Nuts · Custom Box',sz:'380 غرام',link:['k2','k3'],v:[
 ['ka','محشو بالكاجو','','Cashew-Stuffed'],['kb','محشو باللوز','','Almond-Stuffed'],['kc','محشو بجوز البيكان','','Pecan-Stuffed'],['kd','محشو بالفستق','','Pistachio-Stuffed'],['ke','محشو بالبندق','','Hazelnut-Stuffed']]}];
 BX.forEach(b=>b.v0=b.v);
-const DICT=[...new Set([...BX.map(b=>b.t),...BX.flatMap(b=>b.v0.flatMap(v=>[v[1],v[2]]).filter(Boolean)),'تشكيلة متنوعة حسب اختيار المحل','لكل بوكس من','▫ محتوى ',' حبة │ ','     ◦ ','كلاسيك','فاخر','بوكس ','محشو ب','مغطّس بالشوكولاتة ','ومزيّن ','والمكسرات','الداكنة','البيضاء'])],DORD=DICT.map((w,k)=>[w,String.fromCharCode(0xE000+k)]).sort((x,y)=>y[0].length-x[0].length);
+/* لا تغيّر هذه القائمة ولا ترتيبها: روابط الفواتير السابقة تعتمد عليها */
+const OLDV=['محشو بالفول السوداني','مغطّس بالشوكولاتة الداكنة ومزيّن بلمسات ذهبية','محشو بالفول السوداني والمكسرات','مغطّس بالشوكولاتة البيضاء ومزيّن بالورد','محشو بجوز الهند والمكسرات','مغطّس بالشوكولاتة الداكنة','محشو بجوز الهند والمكسرات','مغطّس بالشوكولاتة البيضاء','محشو بجوز الهند والمكسرات','مغطّس بالشوكولاتة البيضاء ومزيّن باللوز','محشو بالبندق والمكسرات','مغطّس بالشوكولاتة البيضاء ومزيّن بجوز الهند','محشو بالبندق والمكسرات','مغطّس بالشوكولاتة الداكنة ومغطّى بالكاكاو','محشو بالفستق والمكسرات','مغطّس بالشوكولاتة البيضاء ومزيّن بجوز البيكان','محشو بالفستق والمكسرات','مغطّس بالشوكولاتة الداكنة ومزيّن باللوتس','محشو بالكاجو','محشو باللوز','محشو بجوز البيكان','محشو بالفستق','محشو بالبندق'];
+const DICT=[...new Set([...BX.map(b=>b.t),...OLDV,'تشكيلة متنوعة حسب اختيار المحل','لكل بوكس من','▫ محتوى ',' حبة │ ','     ◦ ','كلاسيك','فاخر','بوكس ','محشو ب','مغطّس بالشوكولاتة ','ومزيّن ','والمكسرات','الداكنة','البيضاء',...BX.flatMap(b=>b.v0.flatMap(v=>[v[1],v[2]]).filter(Boolean))])],DORD=DICT.map((w,k)=>[w,String.fromCharCode(0xE000+k)]).sort((x,y)=>y[0].length-x[0].length);
 const dIn=t=>DORD.reduce((a,[w,c])=>a.split(w).join(c),t),dOut=t=>t.replace(/[\uE000-\uE0FF]/g,c=>DICT[c.charCodeAt(0)-0xE000]??c);
 const zDec=async t=>{if(t[0]!=='z')return b64d(t);const b=atob(t.slice(1).replace(/-/g,'+').replace(/_/g,'/')),u=Uint8Array.from(b,c=>c.charCodeAt(0));return JSON.parse(dOut(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text()))};
 const zEnc=async o=>{const st=new Blob([dIn(JSON.stringify(o))]).stream().pipeThrough(new CompressionStream('deflate-raw')),u=new Uint8Array(await new Response(st).arrayBuffer());let b='';u.forEach(x=>b+=String.fromCharCode(x));return 'z'+btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
@@ -212,7 +223,7 @@ function waNum(ph){let p=S(ph).replace(/\D/g,'');if(p.startsWith('00'))p=p.slice
 const tkData=o=>({n:o.n,s:o.s,nm:o.nm.split(' ')[0],l:o.dl==='توصيل'?0:1,h:o.h.map(h=>[h[0],h[1].replace(/\/\d{4},/,'')]),t:o.t});
 async function mkTk(o){try{o.tk=await zEnc(tkData(o))}catch(e){o.tk=b64e(tkData(o))}}
 function trackUrl(o){return API?SITE+'orders.html#n='+encodeURIComponent(o.n)+'&p='+S(o.ph).slice(-4)+'&a='+encodeURIComponent(API.split('/s/')[1].split('/')[0]):SITE+'orders.html#t='+(o.tk||b64e(tkData(o)))}
-function custMsg(o){const s=SK[o.s];return[`*تمور الشرع* 🌴`,`مرحباً ${o.nm}،`,`طلبكم رقم *${o.n}*`,`الحالة: *${s.i} ${s.t}*`,s.m,'',`تابع حالة طلبكم: ${trackUrl(o)}`,o.inv?`الفاتورة: ${SITE}#inv=${o.inv}`:null,'','للاستفسار: +968 7999 8616'].filter(x=>x!=null).join('\n')}
+function custMsg(o){const s=SK[o.s];return[`*تمور الشرع* 🌴`,`مرحباً ${o.nm}،`,`طلبكم رقم *${o.n}*`,`الحالة: *${s.i} ${s.t}*`,s.m,'',`تابع حالة طلبكم: ${trackUrl(o)}`,o.inv?`الفاتورة: ${SITE}#inv=${o.inv}`:null,'','للاستفسار: +968 7778 8807'].filter(x=>x!=null).join('\n')}
 function waLink(o){const desk=!matchMedia('(pointer:coarse)').matches&&!/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);return(desk?'https://web.whatsapp.com/send':'https://api.whatsapp.com/send')+'?phone='+waNum(o.ph)+'&text='+encodeURIComponent(custMsg(o))}
 
 function render(){
